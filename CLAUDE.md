@@ -73,6 +73,7 @@ Developers who want to:
 │   ├── Technology/Python/       # categories: [Technology, Python]
 │   ├── Technology/PostgreSQL/   # categories: [Technology, PostgreSQL]
 │   ├── Technology/Rust/         # categories: [Technology, Rust]
+│   ├── Technology/3D-Graphics/  # categories: [Technology, 3D-Graphics]
 │   ├── Engineering/OO-Design/           # categories: [Engineering, OO-Design]
 │   ├── Engineering/Architecture/        # categories: [Engineering, Architecture]
 │   ├── Engineering/Testing-Refactoring/ # categories: [Engineering, Testing-Refactoring]
@@ -131,7 +132,7 @@ Developers who want to:
 
 ## Existing Content & Post Types
 
-The `_posts/` directory currently holds **141 published posts**. They fall into a few recurring types — use these as references when writing new content.
+The `_posts/` directory currently holds **410 published posts**. They fall into a few recurring types — use these as references when writing new content.
 
 ### Curriculum / Roadmap Posts
 
@@ -195,7 +196,7 @@ Categories mirror the `_posts/` directory layout. Most posts use a **nested two-
 
 ### Technology (nested)
 
-Top-level technical category, always paired with a sub-category that names the directory: `Technology/Python`, `Technology/PostgreSQL`, `Technology/Rust`. Holds curricula and deep-dive posts; most belong to a `*-Essential` series. `Technology/Projects` is the home of **personal/toy-project showcase posts** (프로젝트 소개 + 개발 여정 — e.g. Orc Camp); these use no series and follow a showcase structure (소개 → 핵심 컨셉 → 기능 → 아키텍처 → 개발 여정 → 회고) instead of the curriculum/deep-dive templates.
+Top-level technical category, always paired with a sub-category that names the directory: `Technology/Python`, `Technology/PostgreSQL`, `Technology/Rust`. Holds curricula and deep-dive posts; most belong to a `*-Essential` series. `Technology/Projects` is the home of **personal/toy-project showcase posts** (프로젝트 소개 + 개발 여정 — e.g. Orc Camp); these use no series and follow a showcase structure (소개 → 핵심 컨셉 → 기능 → 아키텍처 → 개발 여정 → 회고) instead of the curriculum/deep-dive templates. `Technology/3D-Graphics` holds stylized 3D and real-time rendering with Blender and three.js: the `HoYo-Style-3D-Overview` series (overview curriculum + one lesson post per module M0–M13, character track and world track at equal weight). Module posts use ascending `date` times (`00:01:00` … `00:14:00`) after the curriculum, cite HoYoverse sources with labels ([공식] / [공식·보도] / [커뮤니티] / [비HoYo 공식]), and never use or link ripped game assets.
 
 ### Engineering (nested)
 
@@ -609,15 +610,15 @@ make serve
 
 ### Existing Content
 
-- **141 published posts** across Technology, Engineering, Career, Language, Retrospec, BookLog, and Articles
-- Series in use: `CS336-LLM-From-Scratch` (18), `Python-Essential` (11), `Rust-Essential` (10), `Process-Essential` (8), `OO-Design-Essential` (7), `Testing-Refactoring-Essential` (5), `Architecture-Essential` (5), `Craftsmanship-Essential` (5), `PostgreSQL-Essential` (3), `Learning-English` (2)
-- **Engineering Essentials**: all 5 series complete (curriculum 100%) — 5 curricula + 25 stage deep-dives (30 posts) covering OO-Design, Architecture, Testing-Refactoring, Process, Craftsmanship
+- **410 published posts** across Technology (172), Articles (158), Engineering (35), Lore (28), Career (11), Retrospec (3), Language (2), and BookLog (1)
+- Series in use (29): `Middle-earth-Lore` (28), `CS336-LLM-From-Scratch` (18), `HoYo-Style-3D-Overview` (15), `Python-Essential` (11), `Data-Engineering-Essential` (11), `Rust-Essential` (10), `Logical-Thinking-and-Speaking-Essential` (9), `Agentic-Knowledge-Graph` (9), `Ontology-Essential` (9), `Process-Essential` (9), `JEV-Essential` (8), `Network-Essential` (8), `Drone-Control-Essential` (8), `Spark-Essential` (8), `Lakehouse-Essential` (8), `Ray-Essential` (8), `Concurrency-Essential` (7), `Stream-Processing-Essential` (7), `Kafka-Essential` (7), `Airflow-Essential` (7), `dbt-Essential` (7), `OO-Design-Essential` (7), `Architecture-Essential` (6), `Craftsmanship-Essential` (5), `Testing-Refactoring-Essential` (5), `PostgreSQL-Essential` (3), `Learning-English` (2), `Mini-GPT-From-Scratch` (1), `LLM-Eval-Harness-Project` (1)
+- **Engineering Essentials**: all 5 series complete (curriculum 100%) — 5 curricula + 27 stage deep-dives (32 posts) covering OO-Design, Architecture, Testing-Refactoring, Process, Craftsmanship
 - **CS336 (LLM from Scratch)**: the `CS336-LLM-From-Scratch` series is complete — 1 master curriculum + 17 lecture deep-dives (18 posts under `Technology/LLM`), organized into 5 units (기초 · 아키텍처/시스템 · 스케일링/추론 · 데이터/평가 · 정렬), curriculum at 100%
 - Yearly retrospectives for 2024, 2025, and 2026
 
 ### Categories
 
-- **Technology** (nested: Python, PostgreSQL, Rust, LLM, Data-Engineering, Ontology, Projects): curricula + deep-dives (incl. the `CS336-LLM-From-Scratch` series under `Technology/LLM`), plus personal project showcases under `Technology/Projects`
+- **Technology** (nested: Python, PostgreSQL, Rust, LLM, Data-Engineering, Ontology, Projects, 3D-Graphics): curricula + deep-dives (incl. the `CS336-LLM-From-Scratch` series under `Technology/LLM`), plus personal project showcases under `Technology/Projects`
 - **Engineering** (nested: OO-Design, Architecture, Testing-Refactoring, Process, Craftsmanship, Mindset): classic-book curricula + per-book stage deep-dives, plus self-authored engineering essays under `Engineering/Mindset`
 - **Career → Roadmap**: roadmaps and competency maps
 - **Language → English**: language-learning notes
@@ -693,10 +694,11 @@ This guide reflects the project structure as of July 2026.
 
 - Jekyll wiki fully implemented
 - Category, tag, and series systems operational (with nested category support)
-- 141 published posts across Technology, Engineering, Career, Language, Retrospec, BookLog, Articles
-- Engineering Essentials: 5 `*-Essential` series complete (OO-Design, Architecture, Testing-Refactoring, Process, Craftsmanship) — 30 posts, all curricula at 100%
+- 410 published posts across Technology, Articles, Engineering, Lore, Career, Retrospec, Language, BookLog
+- Engineering Essentials: 5 `*-Essential` series complete (OO-Design, Architecture, Testing-Refactoring, Process, Craftsmanship) — 32 posts, all curricula at 100%
 - CS336 (LLM from Scratch): `CS336-LLM-From-Scratch` series complete — 1 curriculum + 17 lecture deep-dives (18 posts under `Technology/LLM`), curriculum at 100%
-- Articles category + `article-manager` subagent: one analysis/intro post per external article (51 posts so far — AI/engineering articles plus YouTube video summaries via yt-dlp transcript extraction), now organized into 9 nested sub-categories (AI-Engineering, AI-Industry, AI-Essays, Security, Engineering-Culture, Career-Life, Systems-Programming, ML-Theory, Fintech); the subagent recommends a new sub-category when an article fits none
+- HoYo-Style 3D: `HoYo-Style-3D-Overview` series under `Technology/3D-Graphics` — 1 overview curriculum (14 modules, M0–M13) + 14 module lesson posts; detailed follow-up curricula (F1–F14) proposed in the curriculum
+- Articles category + `article-manager` subagent: one analysis/intro post per external article (158 posts so far — AI/engineering articles plus YouTube video summaries via yt-dlp transcript extraction), now organized into 9 nested sub-categories (AI-Engineering, AI-Industry, AI-Essays, Security, Engineering-Culture, Career-Life, Systems-Programming, ML-Theory, Fintech); the subagent recommends a new sub-category when an article fits none
 - Mermaid diagram rendering and zoom enabled
 - Logo and branding applied
 - Search functionality working
