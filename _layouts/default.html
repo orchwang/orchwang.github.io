@@ -80,6 +80,12 @@
 
     <!-- og:image type (seo-tag omits it); image dims/alt come from _config.yml `image`. -->
     <meta property="og:image:type" content="image/jpeg">
+    <!-- Explicit X card image (name= attr); seo-tag already emits twitter:card. -->
+    {%- assign x_image = page.image.path | default: page.image | default: site.image.path -%}
+    {%- if page.image -%}{%- assign x_image_alt = page.image.alt -%}{%- else -%}{%- assign x_image_alt = site.image.alt -%}{%- endif -%}
+    {%- assign x_image_alt = x_image_alt | default: page.title | default: site.title %}
+    <meta name="twitter:image" content="{{ x_image | absolute_url }}">
+    <meta name="twitter:image:alt" content="{{ x_image_alt | escape }}">
 </head>
 <body>
     {% include header.html %}

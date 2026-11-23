@@ -481,7 +481,7 @@ crispEdges`, steel + brass-edge + crimson-rune; `gorehowl.svg`/`axe-bullet.svg` 
   Galmuri11.
 - Domain: `wiki.orchwang.dev` (CNAME).
 - **Social / OG image:** a global `defaults` entry in `_config.yml` feeds the Orgrimmar OG
-  (`/assets/images/hero/orgrimmar-og.jpg`, 1200×630) to `jekyll-seo-tag` for every page.
+  (`/assets/images/hero/orgrimmar-og-v2.jpg`, 1200×630) to `jekyll-seo-tag` for every page.
   **Per-post override:** a post that sets `image: /assets/images/….jpg` in its front matter
   replaces the global for that page (page front matter beats `defaults`); posts without
   `image` fall back to the global OG. Verified via build.

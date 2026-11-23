@@ -12,7 +12,7 @@ lang: ko_KR
 # injected per-page via `defaults` below, because jekyll-seo-tag reads `image`
 # from the page front matter, not from site config.
 image:
-  path: /assets/images/hero/orgrimmar-og.jpg
+  path: /assets/images/hero/orgrimmar-og-v2.jpg
   width: 1200
   height: 630
   alt: "석양의 오그리마를 굽어보는 오크 전쟁군주 — Orc Hwang's Wiki"
@@ -74,7 +74,7 @@ defaults:
     values:
       locale: ko_KR
       image:
-        path: /assets/images/hero/orgrimmar-og.jpg
+        path: /assets/images/hero/orgrimmar-og-v2.jpg
         width: 1200
         height: 630
         alt: "석양의 오그리마를 굽어보는 오크 전쟁군주 — Orc Hwang's Wiki"

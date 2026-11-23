@@ -11,7 +11,7 @@ History and decisions are in [`CHANGELOG.md`](CHANGELOG.md).
 
 ```
 assets/images/
-  hero/      orgrimmar-hero-{640,1024,1536}.webp + .jpg  · orgrimmar-og.jpg   (concept hero + OG)
+  hero/      orgrimmar-hero-{640,1024,1536}.webp + .jpg  · orgrimmar-og-v2.jpg   (concept hero + OG)
   tavern/    tavern-day-* · tavern-night-*               (inn scene, day=light / night=dark)
   wartable/  wartable-{640,1024,1536}.webp + .jpg        (war-council scene)
   pattern/   azeroth-map-{768,1024}.webp + .jpg          (seamless world-map tile)
@@ -30,7 +30,7 @@ assets/images/
 | Master (concept) | Repo files | Used by |
 |---|---|---|
 | Orgrimmar warlord vista | `hero/orgrimmar-hero-*` | Home hero, CV cover |
-| ↳ cropped 1200×630 | `hero/orgrimmar-og.jpg` | OG/social (site default) |
+| ↳ cropped 1200×630 | `hero/orgrimmar-og-v2.jpg` | OG/social (site default) |
 | Inn feast — bright | `tavern/tavern-day-*` | Series 여관 band, footer & 404 (light theme) |
 | Inn feast — dark | `tavern/tavern-night-*` | Footer & 404 (dark theme) |
 | Grom war-council | `wartable/wartable-*` | Roadmap/curriculum post banner (`banner: wartable`), category band |
