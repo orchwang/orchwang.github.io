@@ -7,12 +7,12 @@ series: HoYo-Style-3D-Overview
 tags: [3d-graphics, blender, threejs, toon-shading, shader, game-dev, level-design, performance, hoyoverse, curriculum]
 published: true
 banner: wartable
-excerpt: "원신·붕괴: 스타레일·젠레스 존 제로를 만든 호요버스가 공개한 발표·인터뷰와 커뮤니티의 역분석을 교재 삼아, Blender로 스타일라이즈드 캐릭터와 월드를 만들고 three.js 커스텀 셰이더로 웹에서 돌리는 14개 모듈의 오버뷰 커리큘럼입니다. 캐릭터와 월드를 같은 비중의 두 트랙으로 다루고, 모든 출처에서 공식과 커뮤니티 추정을 구분합니다."
+excerpt: "원신·붕괴: 스타레일·젠레스 존 제로를 만든 호요버스가 공개한 발표·인터뷰와 커뮤니티의 역분석을 교재 삼아, Blender로 스타일라이즈드 캐릭터와 월드를 만들고 three.js 커스텀 셰이더로 웹에서 돌리는 15개 모듈의 오버뷰 커리큘럼입니다. 캐릭터와 월드를 같은 비중의 두 트랙으로 다루고, 모든 출처에서 공식과 커뮤니티 추정을 구분합니다."
 ---
 
 <figure class="post-figure post-figure--header">
-<svg role="img" aria-label="HoYo풍 3D 커리큘럼의 지도. 맨 위 M0은 아트 디렉션과 파이프라인을 이해하는 모듈로, 공식 자료와 커뮤니티 추정을 나눠 읽는다. M0에서 두 트랙이 갈라진다. 왼쪽 캐릭터 트랙은 M1 모델링과 토폴로지, M2 리깅과 표정, M3 텍스처와 툰 맵, M4 Blender 툰 셰이딩, M5 three.js 툰 셰이딩, M6 애니메이션과 성능 순서이고, 대표 그림은 빛을 받는 일반적인 캐릭터 얼굴이다. 램프는 공식 근거, SDF 얼굴 그림자는 커뮤니티 추정으로 표시했다. 오른쪽 월드 트랙은 M7 레벨 디자인, M8 지형과 풍경, M9 식생, M10 소품과 건축, M11 하늘과 시간대 조명, M12 스트리밍과 LOD 순서이고, 대표 그림은 언덕 위 탑으로 이어지는 길이다. 지형 색조 함수는 공식 보도, 구름 그림자 노이즈는 커뮤니티 추정으로 표시했다. 두 트랙은 M13 캡스톤에서 합류해 오리지널 캐릭터가 걷는 작은 지역을 three.js 웹 장면과 측정 보고서로 완성한다. 맨 아래에는 M0부터 M13까지 14칸 도장 줄이 이해, 캐릭터, 월드, 합치기로 묶여 있고, 완료는 산출물과 기록이 있다는 뜻이다. 범례: 실선 칩은 공식 근거(보도 포함), 점선 칩은 커뮤니티 추정." viewBox="0 0 320 660" width="360" xmlns="http://www.w3.org/2000/svg">
-  <title>HoYo풍 3D — 캐릭터 트랙과 월드 트랙이 캡스톤 한 장면으로 모이는 14개 모듈 지도</title>
+<svg role="img" aria-label="HoYo풍 3D 커리큘럼의 지도. 맨 위 M0은 아트 디렉션과 파이프라인을 이해하는 모듈로, 공식 자료와 커뮤니티 추정을 나눠 읽는다. M0에서 두 트랙이 갈라진다. 왼쪽 캐릭터 트랙은 M1 모델링과 토폴로지, M2 리깅과 표정, M3 텍스처와 툰 맵, M4 Blender 툰 셰이딩, M5 three.js 툰 셰이딩, M6a 몸 동작, M6b 2차 움직임과 액션·상태 머신 순서이고, 대표 그림은 빛을 받는 일반적인 캐릭터 얼굴이다. 램프는 공식 근거, SDF 얼굴 그림자는 커뮤니티 추정으로 표시했다. 오른쪽 월드 트랙은 M7 레벨 디자인, M8 지형과 풍경, M9 식생, M10 소품과 건축, M11 하늘과 시간대 조명, M12 스트리밍과 LOD 순서이고, 대표 그림은 언덕 위 탑으로 이어지는 길이다. 지형 색조 함수는 공식 보도, 구름 그림자 노이즈는 커뮤니티 추정으로 표시했다. 두 트랙은 M13 캡스톤에서 합류해 오리지널 캐릭터가 걷는 작은 지역을 three.js 웹 장면과 측정 보고서로 완성한다. 맨 아래에는 M0부터 M13까지 M6a·M6b를 나눠 센 15칸 도장 줄이 이해, 캐릭터, 월드, 합치기로 묶여 있고, 완료는 산출물과 기록이 있다는 뜻이다. 범례: 실선 칩은 공식 근거(보도 포함), 점선 칩은 커뮤니티 추정." viewBox="0 0 320 660" width="360" xmlns="http://www.w3.org/2000/svg">
+  <title>HoYo풍 3D — 캐릭터 트랙과 월드 트랙이 캡스톤 한 장면으로 모이는 15개 모듈 지도</title>
   <defs>
     <marker id="hoyo-hdr-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
@@ -33,9 +33,9 @@ excerpt: "원신·붕괴: 스타레일·젠레스 존 제로를 만든 호요버
   </g>
   <!-- track pills -->
   <rect x="12" y="118" width="140" height="24" rx="12" fill="var(--bg-sunken)" stroke="currentColor" stroke-width="1.6"/>
-  <text x="82" y="134" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">캐릭터 트랙 · M1–M6</text>
+  <text x="82" y="134" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">캐릭터 트랙 · M1–M6b</text>
   <rect x="168" y="118" width="140" height="24" rx="12" fill="var(--bg-sunken)" stroke="currentColor" stroke-width="1.6"/>
-  <text x="238" y="134" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">월드 트랙 · M7–M12</text>
+  <text x="238" y="134" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">월드 트랙 · M7–M12</text>
   <!-- character motif: a generic stylized bust lit from the right -->
   <rect x="12" y="150" width="140" height="96" rx="4" fill="var(--bg-light)" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.6"/>
   <path d="M54,218 C56,209 66,206 76,206 C86,206 96,209 98,218 Z" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="1.6"/>
@@ -107,7 +107,7 @@ excerpt: "원신·붕괴: 스타레일·젠레스 존 제로를 만든 호요버
     <text x="32" y="342">M3</text>
     <text x="32" y="376">M4</text>
     <text x="32" y="410">M5</text>
-    <text x="32" y="444">M6</text>
+    <text x="32" y="444" font-size="9">M6a·b</text>
     <text x="188" y="274">M7</text>
     <text x="188" y="308">M8</text>
     <text x="188" y="342">M9</text>
@@ -121,7 +121,7 @@ excerpt: "원신·붕괴: 스타레일·젠레스 존 제로를 만든 호요버
     <text x="54" y="342">텍스처·툰 맵</text>
     <text x="54" y="376">셰이딩·Blender</text>
     <text x="54" y="410">셰이딩·three.js</text>
-    <text x="54" y="444">애니메이션·성능</text>
+    <text x="54" y="444">몸 동작·2차·성능</text>
     <text x="210" y="274">레벨 디자인</text>
     <text x="210" y="308">지형과 풍경</text>
     <text x="210" y="342">식생</text>
@@ -145,52 +145,54 @@ excerpt: "원신·붕괴: 스타레일·젠레스 존 제로를 만든 호요버
   <text x="160" y="508" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">M13 · 캡스톤</text>
   <text x="160" y="525" text-anchor="middle" font-size="11" fill="currentColor">오리지널 캐릭터가 걷는 작은 지역</text>
   <text x="160" y="541" text-anchor="middle" font-size="11" fill="var(--text-light)">three.js 웹 장면 + 측정 보고서</text>
-  <!-- 14-stamp row -->
-  <text x="12" y="576" font-size="11" font-weight="700" fill="currentColor">도장 14칸 · M0–M13</text>
+  <!-- 15-stamp row -->
+  <text x="12" y="576" font-size="11" font-weight="700" fill="currentColor">도장 15칸 · M0–M13</text>
   <text x="308" y="576" text-anchor="end" font-size="11" fill="var(--text-light)">완료 = 산출물 + 기록</text>
   <g stroke-width="1.8" fill="var(--bg-light)">
-    <rect x="12" y="584" width="18" height="18" rx="2" stroke="currentColor"/>
-    <rect x="38" y="584" width="18" height="18" rx="2" stroke="currentColor"/>
-    <rect x="58" y="584" width="18" height="18" rx="2" stroke="currentColor"/>
-    <rect x="78" y="584" width="18" height="18" rx="2" stroke="currentColor"/>
-    <rect x="98" y="584" width="18" height="18" rx="2" stroke="currentColor"/>
-    <rect x="118" y="584" width="18" height="18" rx="2" stroke="currentColor"/>
-    <rect x="138" y="584" width="18" height="18" rx="2" stroke="currentColor"/>
-    <rect x="164" y="584" width="18" height="18" rx="2" stroke="currentColor"/>
-    <rect x="184" y="584" width="18" height="18" rx="2" stroke="currentColor"/>
-    <rect x="204" y="584" width="18" height="18" rx="2" stroke="currentColor"/>
-    <rect x="224" y="584" width="18" height="18" rx="2" stroke="currentColor"/>
-    <rect x="244" y="584" width="18" height="18" rx="2" stroke="currentColor"/>
-    <rect x="264" y="584" width="18" height="18" rx="2" stroke="currentColor"/>
-    <rect x="290" y="584" width="18" height="18" rx="2" stroke="var(--accent-color)"/>
+    <rect x="12" y="584" width="17" height="18" rx="2" stroke="currentColor"/>
+    <rect x="35" y="584" width="17" height="18" rx="2" stroke="currentColor"/>
+    <rect x="54" y="584" width="17" height="18" rx="2" stroke="currentColor"/>
+    <rect x="73" y="584" width="17" height="18" rx="2" stroke="currentColor"/>
+    <rect x="92" y="584" width="17" height="18" rx="2" stroke="currentColor"/>
+    <rect x="111" y="584" width="17" height="18" rx="2" stroke="currentColor"/>
+    <rect x="130" y="584" width="17" height="18" rx="2" stroke="currentColor"/>
+    <rect x="149" y="584" width="17" height="18" rx="2" stroke="currentColor"/>
+    <rect x="172" y="584" width="17" height="18" rx="2" stroke="currentColor"/>
+    <rect x="191" y="584" width="17" height="18" rx="2" stroke="currentColor"/>
+    <rect x="210" y="584" width="17" height="18" rx="2" stroke="currentColor"/>
+    <rect x="229" y="584" width="17" height="18" rx="2" stroke="currentColor"/>
+    <rect x="248" y="584" width="17" height="18" rx="2" stroke="currentColor"/>
+    <rect x="267" y="584" width="17" height="18" rx="2" stroke="currentColor"/>
+    <rect x="291" y="584" width="17" height="18" rx="2" stroke="var(--accent-color)"/>
   </g>
   <g font-size="11" font-weight="700" fill="currentColor" text-anchor="middle">
-    <text x="21" y="597">0</text>
-    <text x="47" y="597">1</text>
-    <text x="67" y="597">2</text>
-    <text x="87" y="597">3</text>
-    <text x="107" y="597">4</text>
-    <text x="127" y="597">5</text>
-    <text x="147" y="597">6</text>
-    <text x="173" y="597">7</text>
-    <text x="193" y="597">8</text>
-    <text x="213" y="597">9</text>
-    <text x="233" y="597">10</text>
-    <text x="253" y="597">11</text>
-    <text x="273" y="597">12</text>
-    <text x="299" y="597">13</text>
+    <text x="20.5" y="597">0</text>
+    <text x="43.5" y="597">1</text>
+    <text x="62.5" y="597">2</text>
+    <text x="81.5" y="597">3</text>
+    <text x="100.5" y="597">4</text>
+    <text x="119.5" y="597">5</text>
+    <text x="138.5" y="597">6a</text>
+    <text x="157.5" y="597">6b</text>
+    <text x="180.5" y="597">7</text>
+    <text x="199.5" y="597">8</text>
+    <text x="218.5" y="597">9</text>
+    <text x="237.5" y="597">10</text>
+    <text x="256.5" y="597">11</text>
+    <text x="275.5" y="597">12</text>
+    <text x="299.5" y="597">13</text>
   </g>
   <g fill="none" stroke-width="1.6">
-    <polyline points="12,606 12,610 30,610 30,606" stroke="currentColor"/>
-    <polyline points="38,606 38,610 156,610 156,606" stroke="currentColor"/>
-    <polyline points="164,606 164,610 282,610 282,606" stroke="currentColor"/>
-    <polyline points="290,606 290,610 308,610 308,606" stroke="var(--accent-color)"/>
+    <polyline points="12,606 12,610 29,610 29,606" stroke="currentColor"/>
+    <polyline points="35,606 35,610 166,610 166,606" stroke="currentColor"/>
+    <polyline points="172,606 172,610 284,610 284,606" stroke="currentColor"/>
+    <polyline points="291,606 291,610 308,610 308,606" stroke="var(--accent-color)"/>
   </g>
   <g font-size="11" fill="currentColor" text-anchor="middle">
-    <text x="21" y="624">이해</text>
-    <text x="97" y="624">캐릭터</text>
-    <text x="223" y="624">월드</text>
-    <text x="299" y="624">합치기</text>
+    <text x="20.5" y="624">이해</text>
+    <text x="100.5" y="624">캐릭터</text>
+    <text x="228" y="624">월드</text>
+    <text x="299.5" y="624">합치기</text>
   </g>
   <!-- legend: source labels -->
   <rect x="12" y="636" width="24" height="12" rx="2" fill="var(--bg-panel)" stroke="var(--secondary-color)" stroke-width="1.8"/>
@@ -198,7 +200,7 @@ excerpt: "원신·붕괴: 스타레일·젠레스 존 제로를 만든 호요버
   <rect x="168" y="636" width="24" height="12" rx="2" fill="var(--bg-panel)" stroke="var(--gold)" stroke-width="1.8" stroke-dasharray="4 3"/>
   <text x="198" y="646" font-size="11" fill="currentColor">커뮤니티 추정</text>
 </svg>
-<figcaption>M0에서 갈라진 캐릭터 트랙(M1~M6)과 월드 트랙(M7~M12)이 M13 캡스톤 한 장면으로 모인다. 실선 칩은 공식 근거, 점선 칩은 커뮤니티 추정이다.</figcaption>
+<figcaption>M0에서 갈라진 캐릭터 트랙(M1~M6b)과 월드 트랙(M7~M12)이 M13 캡스톤 한 장면으로 모인다. 실선 칩은 공식 근거, 점선 칩은 커뮤니티 추정이다.</figcaption>
 </figure>
 
 ## 소개
@@ -209,9 +211,9 @@ excerpt: "원신·붕괴: 스타레일·젠레스 존 제로를 만든 호요버
 
 > **이 시리즈가 답하려는 질문:** 애니메이션풍 캐릭터와 그가 걷는 월드가 실시간 3D에서 "한 장의 그림처럼" 보이게 만드는 장치들(캐릭터의 램프·얼굴 그림자·외곽선·머리카락 하이라이트, 월드의 길과 랜드마크·지형·식생·건축·하늘과 시간대, 그리고 후처리)을 **내 Blender 파일과 내 셰이더 코드를 가리키며** 설명할 수 있는가?
 
-원신이 사랑받는 이유의 절반은 캐릭터지만, 나머지 절반은 **걸어 보고 싶은 월드**입니다. 멀리 보이는 봉우리로 걷게 만드는 지형, 캐릭터와 같은 붓으로 칠한 풀과 나무, 시간에 따라 색이 바뀌는 하늘이 그 월드를 만듭니다. 그래서 이 커리큘럼은 **캐릭터 트랙(M1~M6)과 월드 트랙(M7~M12)을 같은 비중으로** 나누고, 캡스톤(M13)에서 둘을 한 장면으로 합칩니다.
+원신이 사랑받는 이유의 절반은 캐릭터지만, 나머지 절반은 **걸어 보고 싶은 월드**입니다. 멀리 보이는 봉우리로 걷게 만드는 지형, 캐릭터와 같은 붓으로 칠한 풀과 나무, 시간에 따라 색이 바뀌는 하늘이 그 월드를 만듭니다. 그래서 이 커리큘럼은 **캐릭터 트랙(M1~M6b)과 월드 트랙(M7~M12)을 같은 비중으로** 나누고, 캡스톤(M13)에서 둘을 한 장면으로 합칩니다.
 
-이 포스트는 **오버뷰 커리큘럼**입니다. 전체 지도를 14개 모듈로 그리고, 모듈마다 목표·학습 성과·실습 산출물·예상 소요를 정합니다. 깊이 파고들 주제는 맨 아래 [후속 세부 커리큘럼 제안](#후속-세부-커리큘럼-제안)에서 별도 시리즈로 나눕니다.
+이 포스트는 **오버뷰 커리큘럼**입니다. 전체 지도를 15개 모듈로 그리고, 모듈마다 목표·학습 성과·실습 산출물·예상 소요를 정합니다. 깊이 파고들 주제는 맨 아래 [후속 세부 커리큘럼 제안](#후속-세부-커리큘럼-제안)에서 별도 시리즈로 나눕니다.
 
 ## 출처를 읽는 법: 공식과 커뮤니티
 
@@ -271,7 +273,7 @@ excerpt: "원신·붕괴: 스타레일·젠레스 존 제로를 만든 호요버
 
 ## 커리큘럼 흐름
 
-14개 모듈은 **이해 → 캐릭터 트랙 → 월드 트랙 → 합치기** 순서로 나뉩니다. 두 트랙은 서로 기다리지 않으므로 병행할 수 있지만, 처음이라면 캐릭터 트랙을 먼저 끝내는 편이 좋습니다. 월드를 칠할 때 "캐릭터와 같은 그림인가"를 판단할 기준이 캐릭터이기 때문입니다. 원신도 캐릭터를 장면의 스타일 기준으로 삼는다고 보도되었습니다([공식·보도] [패미통](https://www.famitsu.com/news/202107/23228135.html)).
+15개 모듈은 **이해 → 캐릭터 트랙 → 월드 트랙 → 합치기** 순서로 나뉩니다. 두 트랙은 서로 기다리지 않으므로 병행할 수 있지만, 처음이라면 캐릭터 트랙을 먼저 끝내는 편이 좋습니다. 월드를 칠할 때 "캐릭터와 같은 그림인가"를 판단할 기준이 캐릭터이기 때문입니다. 원신도 캐릭터를 장면의 스타일 기준으로 삼는다고 보도되었습니다([공식·보도] [패미통](https://www.famitsu.com/news/202107/23228135.html)).
 
 ```mermaid
 flowchart TD
@@ -283,8 +285,9 @@ flowchart TD
         M3["M3<br/>텍스처와 툰 머티리얼 맵"]
         M4["M4<br/>툰 셰이딩·외곽선 in Blender"]
         M5["M5<br/>툰 셰이딩·외곽선 in three.js"]
-        M6["M6<br/>캐릭터 애니메이션과 성능"]
-        M1 --> M2 --> M3 --> M4 --> M5 --> M6
+        M6a["M6a<br/>몸 동작: 키 포즈·타이밍·이동 루프"]
+        M6b["M6b<br/>2차 움직임·액션·상태 머신"]
+        M1 --> M2 --> M3 --> M4 --> M5 --> M6a --> M6b
     end
 
     subgraph WORLD["월드 트랙"]
@@ -299,7 +302,7 @@ flowchart TD
 
     M0 --> M1
     M0 --> M7
-    M6 --> M13["M13<br/>캡스톤: 캐릭터 + 지역"]
+    M6b --> M13["M13<br/>캡스톤: 캐릭터 + 지역"]
     M12 --> M13
     M13 --> Done([질문에 답하기 → 후속 커리큘럼])
 ```
@@ -312,11 +315,12 @@ flowchart TD
 | --- | --- | --- | --- | --- | --- |
 | 이해 | M0 아트 디렉션·파이프라인 | 무엇이 "HoYo 룩"을 만드는가 | 레퍼런스 보드와 룩 분해표 | 공식 툰 예제 실행 기록 | 6시간 |
 | 캐릭터 | M1 모델링·토폴로지 | 어떤 메시가 툰 셰이딩과 변형에 견디는가 | 오리지널 캐릭터 베이스 메시 | glTF 로드와 와이어프레임 확인 | 30시간 |
-| 캐릭터 | M2 리깅·표정 | 몸과 얼굴을 무엇으로 움직이는가 | 뼈대·웨이트·표정 셰이프 키 | 스킨·모프 타깃 재생 | 24시간 |
+| 캐릭터 | M2 리깅·표정 | 몸과 얼굴을 무엇으로 움직이는가 | 뼈대·웨이트·표정 셰이프 키·눈 깜빡임·표정 전환 클립 | 스킨·모프 타깃 재생 | 24시간 |
 | 캐릭터 | M3 텍스처와 툰 머티리얼 맵 | 그림자 색과 위치를 어디에 담는가 | 베이스 컬러·라이트맵·램프·SDF 얼굴 맵 | 맵 로드와 채널 디버그 뷰 | 20시간 |
 | 캐릭터 | M4 툰 셰이딩·외곽선 (Blender) | 노드로 룩을 어떻게 조립하는가 | EEVEE 툰 머티리얼·외곽선 | (없음, 비교 기준 렌더) | 16시간 |
 | 캐릭터 | M5 툰 셰이딩·외곽선 (three.js) | 같은 룩을 셰이더 코드로 어떻게 쓰는가 | (없음) | 커스텀 `ShaderMaterial`·외곽선 | 24시간 |
-| 캐릭터 | M6 캐릭터 애니메이션·성능 | 웹에서 몇 명을, 얼마나 부드럽게 | 손키 클립·캐릭터 LOD | 애니메이션 믹서·캐릭터 비용 측정 | 18시간 |
+| 캐릭터 | M6a 몸 동작: 키 포즈·타이밍·이동 루프 | 걷고 멈추는 몸을 어떻게 설득력 있게 움직이는가 | 손키 Idle·Walk·Run 클립 | 애니메이션 믹서 재생·발 미끄러짐 검사 | 10시간 |
+| 캐릭터 | M6b 2차 움직임·액션·상태 머신 | 머리카락과 공격 동작을 얼마나 부드럽게, 몇 명까지 | 공격 클립·캐릭터 LOD | spring bone·상태 머신·캐릭터 비용 측정 | 10시간 |
 | 월드 | M7 레벨 디자인·레이아웃·랜드마크 | 지도 없이 길을 찾게 하려면 | 그레이박스 지역·동선도 | 그레이박스 걷기·시야 검사 | 20시간 |
 | 월드 | M8 지형과 풍경 | 땅의 형태와 색을 어떻게 나누는가 | 지형 메시·절벽·바위 모듈 | 지형 셰이더(레이어·색조)·툰 물 | 18시간 |
 | 월드 | M9 식생 | 수천 포기 풀과 나무를 같은 그림으로 | 풀·나무·꽃 에셋 | 인스턴싱 식생·바람 | 18시간 |
@@ -325,14 +329,14 @@ flowchart TD
 | 월드 | M12 스트리밍·LOD·웹 성능 | 넓은 월드를 휴대폰에 어떻게 넣는가 | 월드 LOD·청크 분할 | 구간 로딩·해제, 성능 측정표 | 18시간 |
 | 합치기 | M13 캡스톤 | 처음부터 끝까지 한 번에 | 완성 캐릭터와 지역 에셋 | 배포된 웹 장면과 측정 보고서 | 40시간 |
 
-합계는 약 **290시간**(어림)입니다. 캐릭터 트랙(M1~M6) 132시간, 월드 트랙(M7~M12) 112시간으로 잡았습니다. 월드 트랙이 짧은 것은 캐릭터 트랙에서 만든 셰이딩 원리를 다시 쓰기 때문입니다.
+합계는 약 **292시간**(어림)입니다. 캐릭터 트랙(M1~M6b) 134시간, 월드 트랙(M7~M12) 112시간으로 잡았습니다. 월드 트랙이 짧은 것은 캐릭터 트랙에서 만든 셰이딩 원리를 다시 쓰기 때문입니다.
 
 ## 진행 현황
 
 > 각 모듈에는 개념과 실습을 담은 강의 포스트가 있습니다(모듈 제목 아래 링크). 체크박스는 강의 포스트가 아니라 **내가 실습을 끝낸 기록**을 위한 것입니다. 모듈을 마칠 때마다 체크박스를 채우고, 내 실습 기록이나 후속 커리큘럼으로 링크를 겁니다. 여기서 "완료"는 **산출물 파일이 있고, 결과를 기록한 것**을 뜻합니다.
 
 - 현재 완료한 항목: **0개**
-- 전체 항목: **42개**
+- 전체 항목: **45개**
 - 진행률: **0%**
 
 ## M0: HoYo 아트 디렉션과 파이프라인 개관
@@ -404,7 +408,7 @@ flowchart TD
 
 **커뮤니티 자료에서 배울 것.** 팬 셰이더들은 얼굴 그림자 계산에 **머리의 방향**을 입력으로 씁니다. Festivity 셰이더는 머리 뼈에 붙인 "Head Origin" 엠프티로([커뮤니티] [Blender-miHoYo-Shaders](https://github.com/festivize/Blender-miHoYo-Shaders), 추출 에셋 전제, 기법만 참고), ZZZ용 팬 셰이더는 Head Direction 엠프티와 지오메트리 노드로 머리의 앞·오른쪽 방향을 넘깁니다([커뮤니티] [Kythera's ZZZ Shader](https://github.com/Jideeh1/Kytheras-ZZZ-Shader), 추출 에셋 전제, 기법만 참고). 리깅 단계에서 머리 뼈의 방향 축을 깔끔하게 정해 두지 않으면 M3~M5의 얼굴 그림자가 동작하지 않습니다.
 
-**학습 성과.** 뼈대 구조, 자동·수동 웨이트, 표정 셰이프 키 세트(눈 깜빡임, 기본 입 모양, 감정 3~5종)를 만들고, 웨이트가 잘못된 관절을 찾아 고친 기록을 남긴다. 몸 변형을 지오메트리 노드나 드라이버로만 흉내 내면 glTF로 나가지 않는다는 점을 설명할 수 있다.
+**학습 성과.** 뼈대 구조, 자동·수동 웨이트, 표정 셰이프 키 세트(눈 깜빡임, 기본 입 모양, 감정 3~5종)를 만들고, 웨이트가 잘못된 관절을 찾아 고친 기록을 남긴다. 몸 변형을 지오메트리 노드나 드라이버로만 흉내 내면 glTF로 나가지 않는다는 점을 설명할 수 있다. 같은 셰이프 키를 시간에 따라 움직여 눈 깜빡임, 감정 전환, 입 모양 순서를 키프레임으로 만든다.
 
 M1~M5의 산출물이 Blender에서 three.js로 건너가는 길을 정리하면 다음과 같습니다.
 
@@ -441,13 +445,13 @@ flowchart TB
 
 **실습 산출물.**
 
-- Blender: Rigify 또는 직접 만든 뼈대, 웨이트 페인팅, 표정 셰이프 키 세트, 표정을 조합하는 드라이버. 머리 뼈의 앞·오른쪽 축 정의.
+- Blender: Rigify 또는 직접 만든 뼈대, 웨이트 페인팅, 표정 셰이프 키 세트, 표정을 조합하는 드라이버, 깜빡임·감정 전환·입 모양 키프레임 클립. 머리 뼈의 앞·오른쪽 축 정의.
 - three.js: glTF를 불러와 `AnimationMixer`로 걷기 클립을 재생하고, 모프 타깃 슬라이더로 표정을 섞는 디버그 패널.
 
 **예상 소요.** 24시간.
 
 - [ ] **뼈대와 웨이트**: 어깨·팔꿈치·무릎·목 변형 검사
-- [ ] **표정 셰이프 키**: 깜빡임·입 모양·감정 세트, 좌우 대칭 처리
+- [ ] **표정 셰이프 키**: 깜빡임·입 모양·감정 세트, 좌우 대칭 처리, 시간에 따른 표정 클립
 - [ ] **glTF 왕복 검사**: three.js에서 스킨과 모프 타깃이 Blender와 같게 움직이는지 확인
 
 ## M3: 텍스처와 툰 머티리얼 맵
@@ -747,31 +751,54 @@ flowchart TB
 - [ ] **커스텀 셰이더**: 램프·라이트맵·SDF 얼굴·머리카락 하이라이트
 - [ ] **외곽선 비교**: inverted hull vs 후처리, M4 기준 렌더와 나란히 비교
 
-## M6: 캐릭터 애니메이션과 실시간 성능
+## M6a: 몸 동작, 키 포즈·타이밍·이동 루프
 
-> **강의 포스트:** [M6 실습 포스트](/2026/11/21/hoyo-style-m6-character-animation-performance.html)에서 이 모듈의 개념 설명, Blender·three.js 실습 코드, 산출물 체크리스트를 이어서 다룹니다.
+> **강의 포스트:** [M6a 실습 포스트](/2026/11/21/hoyo-style-m6-character-animation-performance.html)에서 이 모듈의 개념 설명, Blender·three.js 실습 코드, 산출물 체크리스트를 이어서 다룹니다.
 
-**목표.** 움직이는 캐릭터를 웹에서 부드럽게 돌립니다. 손으로 만든 애니메이션의 감각을 익히고, 모바일 브라우저에서 캐릭터 몇 명을 감당할 수 있는지를 **측정해서** 정합니다. 월드의 비용은 M12에서 따로 다룹니다.
+**목표.** 캐릭터의 몸을 손으로 움직이는 감각을 익힙니다. 키 포즈를 먼저 잡고 타이밍으로 무게를 만든 뒤, 걷기·달리기 루프를 만들고 제자리 재생(in-place)과 루트 모션을 구분해 발이 미끄러지지 않는지 확인합니다. 머리카락·옷의 2차 움직임과 공격 동작, 성능 측정은 M6b에서 다룹니다.
 
 **공식에서 배울 것.**
 
-- ZZZ 제작진은 모션 캡처를 일부 대기 동작과 NPC에만 쓰고, **전투 모션 대부분을 손으로** 만든다고 말합니다. 블록 형태로 줄무늬가 있는 머리카락이 가장 어려운 기술 문제라서, 스키닝에 Maya의 다이내믹스를 쓰고 때로는 프레임마다 머리 모양을 직접 조정한다고 합니다([공식·보도] [Game*Spark](https://www.gamespark.jp/article/2024/12/11/147674.html)).
+- ZZZ 제작진은 모션 캡처를 일부 대기 동작과 NPC에만 쓰고, **전투 모션 대부분을 손으로** 만든다고 말합니다([공식·보도] [Game*Spark](https://www.gamespark.jp/article/2024/12/11/147674.html)). 키 포즈부터 손으로 잡는 이 모듈의 방식과 같은 방향입니다.
 - ZZZ 연출 팀은 컷신과 모션 코믹을 프레임 단위로 연출하는 과정을 공개했습니다([공식] [ZTALK, 스토리 연출 비하인드](https://www.youtube.com/watch?v=RC4XoA7dhf0)).
+
+**학습 성과.** 걷기·대기·달리기 클립을 손키로 만들고(키 포즈 먼저, 타이밍은 나중), 루트 모션과 제자리 재생의 차이를 설명하며, 발 미끄러짐을 측정해 고친다.
+
+**실습 산출물.**
+
+- Blender: Idle·Walk·Run 클립(손키, 키 포즈 먼저), 루프 이음새 확인.
+- three.js: `AnimationMixer`로 세 클립 재생과 전환, 발 미끄러짐 검사.
+
+**예상 소요.** 10시간.
+
+- [ ] **키 포즈와 타이밍**: 포즈 먼저, 간격으로 무게 표현
+- [ ] **이동 루프**: Idle·Walk·Run, 루트 모션 vs 제자리 재생
+- [ ] **발 미끄러짐 검사**: 이동 속도와 발 속도 맞추기
+
+## M6b: 2차 움직임, 액션 연출, 애니메이션 상태 머신
+
+> **강의 포스트:** [M6b 실습 포스트](/2026/11/23/hoyo-style-m6b-secondary-motion-action-state-machine.html)에서 이 모듈의 개념 설명, Blender·three.js 실습 코드, 산출물 체크리스트를 이어서 다룹니다.
+
+**목표.** M6a의 몸 동작 위에 머리카락과 옷의 2차 움직임을 얹고, 예비 동작·타격·후속 동작을 갖춘 공격 하나를 만들며, three.js에서 Idle·이동·공격을 상태 머신으로 묶습니다. 마지막으로 모바일 브라우저에서 캐릭터 몇 명을 감당할 수 있는지를 **측정해서** 정합니다. 월드의 비용은 M12에서 따로 다룹니다.
+
+**공식에서 배울 것.**
+
+- ZZZ 제작진은 블록 형태로 줄무늬가 있는 머리카락이 가장 어려운 기술 문제라서, 스키닝에 Maya의 다이내믹스를 쓰고 때로는 프레임마다 머리 모양을 직접 조정한다고 말합니다([공식·보도] [Game*Spark](https://www.gamespark.jp/article/2024/12/11/147674.html)).
 - 원신 콘솔판 발표는 캐릭터에 캡슐 AO를 쓴다고 소개합니다. 캐릭터 그림자와 접지감을 월드와 다른 저렴한 방법으로 처리하는 예입니다([공식] [Unite Seoul 2020 슬라이드](https://www.docswell.com/s/UnityJapan/KWRPQ5-210617-unity-dojo20211mihoyozhenzhongyi)).
 
 **비HoYo 자료에서 배울 것.** three.js의 `OutlineEffect`는 메시를 한 번 더 그리므로 외곽선을 쓰는 캐릭터의 그리기 호출(draw call)이 두 배가 됩니다([비HoYo 공식] [OutlineEffect.js](https://github.com/mrdoob/three.js/blob/dev/examples/jsm/effects/OutlineEffect.js)). 머리카락과 옷의 2차 움직임은 three-vrm의 spring bone으로 시작할 수 있습니다([비HoYo 공식] [@pixiv/three-vrm](https://github.com/pixiv/three-vrm)).
 
-**학습 성과.** 걷기·대기·감정 표현 클립을 손키로 만들고, three.js에서 렌더러 통계(그리기 호출, 삼각형 수)와 프레임 시간을 측정해 **캐릭터 한 명의 예산**을 숫자로 정한다. 이 숫자는 HoYo의 수치가 아니라 내 기기에서 잰 값입니다.
+**학습 성과.** spring bone으로 머리카락·옷을 움직이고, 예비-타격-후속 구조의 공격 클립을 만들고, 상태 머신으로 Idle·이동·공격 전환을 구현한다. three.js에서 렌더러 통계(그리기 호출, 삼각형 수)와 프레임 시간을 측정해 **캐릭터 한 명의 예산**을 숫자로 정한다. 이 숫자는 HoYo의 수치가 아니라 내 기기에서 잰 값입니다.
 
 **실습 산출물.**
 
-- Blender: 걷기·대기·표정 클립(손키, 키 포즈 먼저), 캐릭터 LOD 2단계.
-- three.js: `AnimationMixer` 클립 전환, spring bone 머리카락, `renderer.info` 기반 성능 패널, 캐릭터 1명·3명·5명일 때의 데스크톱·모바일 측정표.
+- Blender: 공격 클립 1개(예비·타격·후속), 캐릭터 LOD 2단계.
+- three.js: spring bone 머리카락, Idle·이동·공격 상태 머신, `renderer.info` 기반 성능 패널, 캐릭터 1명·3명·5명일 때의 데스크톱·모바일 측정표.
 
-**예상 소요.** 18시간.
+**예상 소요.** 10시간.
 
-- [ ] **손키 애니메이션**: 걷기·대기·감정, 키 포즈 먼저
-- [ ] **2차 움직임**: 머리카락·옷 spring bone
+- [ ] **2차 움직임과 공격 연출**: spring bone 머리카락·옷, 예비-타격-후속 공격 클립
+- [ ] **상태 머신**: Idle·이동·공격 전환과 블렌딩
 - [ ] **캐릭터 예산**: 인원별 데스크톱·모바일 측정, LOD 적용 전후 비교
 
 ## M7: 월드·레벨 디자인, 레이아웃과 랜드마크

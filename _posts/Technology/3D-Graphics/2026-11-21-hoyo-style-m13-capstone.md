@@ -134,7 +134,7 @@ excerpt: "캐릭터 트랙과 월드 트랙을 한 장면으로 합칩니다. �
 
 ## 이 모듈에서 할 일
 
-캐릭터 트랙(M1~M6)과 월드 트랙(M7~M12)이 여기서 만납니다. 목표는 하나입니다. **직접 모델링하고 리깅한 캐릭터 한 명이, 직접 설계한 작은 지역을 지도 없이 걸어 랜드마크까지 가는 웹 장면**을 정적 호스팅에 올리고, 그 장면이 어떤 숫자로 돌아가는지 보고서로 남깁니다. 게임 에셋이나 추출 모델은 쓰지 않습니다.
+캐릭터 트랙(M1~M6b)과 월드 트랙(M7~M12)이 여기서 만납니다. 목표는 하나입니다. **직접 모델링하고 리깅한 캐릭터 한 명이, 직접 설계한 작은 지역을 지도 없이 걸어 랜드마크까지 가는 웹 장면**을 정적 호스팅에 올리고, 그 장면이 어떤 숫자로 돌아가는지 보고서로 남깁니다. 게임 에셋이나 추출 모델은 쓰지 않습니다.
 
 새 기법은 거의 없습니다. 이 모듈이 가르치는 것은 **합치는 순서**와 **끝났다고 말할 증거**입니다. 각 모듈의 결과물은 따로 보면 다 동작하지만, 한 장면에 넣으면 스케일이 안 맞고, 셰이더가 서로 다른 빛을 가정하고, 휴대폰에서는 처음 화면도 뜨지 않는 일이 흔합니다. 그래서 순서를 정해 두고, 각 단계가 끝날 때마다 스크립트로 확인합니다.
 
@@ -154,7 +154,7 @@ excerpt: "캐릭터 트랙과 월드 트랙을 한 장면으로 합칩니다. �
 호요버스의 공개 자료가 이 순서를 직접 지시하지는 않습니다. 다만 세 가지가 같은 방향을 가리킵니다.
 
 - [공식·보도] 패미통의 [GDC 2021 리포트](https://www.famitsu.com/news/202107/23228135.html)는 원신의 캐릭터 제작을 "세계관 확인 → 캐릭터가 사는 곳 결정 → 콘셉트 → 3D 모델 다듬기 → 모션과 게임플레이 통합" 순서로 전하고, **캐릭터를 장면의 스타일 기준**으로 삼는다고 보도합니다. 캡스톤에서도 캐릭터가 먼저 장면에 들어가고, 월드는 그 옆에서 "같은 그림인가"를 판정받습니다.
-- [공식·보도] [Siliconera](https://www.siliconera.com/genshin-impact-gdc-2021-character-designs/)는 같은 발표에서 "a character is never made by a single person"이라는 발언을 전합니다. 혼자 하는 캡스톤은 그만큼 범위를 줄여야 합니다. 캐릭터 한 명, 지역 하나, 클립 두 개(`Idle`, `Walk`)로 시작합니다.
+- [공식·보도] [Siliconera](https://www.siliconera.com/genshin-impact-gdc-2021-character-designs/)는 같은 발표에서 "a character is never made by a single person"이라는 발언을 전합니다. 혼자 하는 캡스톤은 그만큼 범위를 줄여야 합니다. 캐릭터 한 명, 지역 하나, 클립 세 개(`Idle`, `Walk`, `Attack`)로 시작합니다.
 - [공식·보도] [Noisy Pixel 인터뷰](https://noisypixel.net/genshin-impact-developer-interview-mihoyo/)는 원신이 모바일·PC·PS4를 처음부터 병행했다고 전하고, [공식] [Unite Seoul 2020 발표](https://www.docswell.com/s/UnityJapan/KWRPQ5-210617-unity-dojo20211mihoyozhenzhongyi)는 PC·콘솔과 모바일에 따로 손본 파이프라인을 둔다고 말합니다. 휴대폰 측정은 슬라이스 단계에서 이미 합니다.
 
 40시간 배분은 이 커리큘럼의 출발 가설입니다. **슬라이스 10시간**(캐릭터·카메라·구간 하나·휴대폰 확인), **넓히기 14시간**(나머지 구간, 식생·소품, 시간대), **측정과 수정 8시간**, **플레이 테스트·배포·회고 8시간**. 슬라이스가 휴대폰에서 예산을 넘으면 넓히기로 가지 않고 그 자리에서 고칩니다.
@@ -246,7 +246,7 @@ excerpt: "캐릭터 트랙과 월드 트랙을 한 장면으로 합칩니다. �
 
 | 완료 기준 | 증거 | 만드는 도구 |
 | --- | --- | --- |
-| 직접 모델링·리깅한 캐릭터가 glTF 하나로 three.js에서 스킨과 모프 타깃이 동작하고, 빛을 한 바퀴 돌려도 얼굴 그림자가 무너지지 않는다 | `character_report.json`(Blender 검사), 압축 전 glb에 대한 `check-character.mjs` 종료 코드 0, 해를 45°씩 돌린 얼굴 스크린숏 8장 | 실습 1, 실습 2 |
+| 직접 모델링·리깅한 캐릭터가 glTF 하나로 three.js에서 스킨과 모프 타깃이 동작하고, 걷기 루프와 공격 액션 하나가 재생되며, 빛을 한 바퀴 돌려도 얼굴 그림자가 무너지지 않는다 | `character_report.json`(Blender 검사), 압축 전 glb에 대한 `check-character.mjs` 종료 코드 0(클립 `Idle`·`Walk`·`Attack` 존재 포함), M6b의 전이 검사 로그(공격이 끝나면 Idle로 돌아옴), 해를 45°씩 돌린 얼굴 스크린숏 8장 | 실습 1, 실습 2 |
 | 지역은 M7 동선도를 따르고 지도 없이 랜드마크까지 갈 수 있다. 처음 해 보는 사람 한 명이 걸었고 헤맨 지점을 기록했다 | `playtest-*.json`(정지·메모·도착 이벤트와 궤적), 동선도 위에 겹친 궤적 그림, 고친 내용 목록 | 플레이 테스트 프로토콜 |
 | 지형·식생·건물·하늘이 캐릭터와 같은 램프·외곽선 규칙으로 칠해져 한 그림으로 보인다 | 같은 3단계 그림자 규칙: 캐릭터는 M3의 `ramp.png`를 M5 셰이더로, 월드는 M5 기본 단계와 같은 3단계 `gradientMap`(`[80, 170, 255]`)을 `MeshToonMaterial`로 쓰는 코드(`dress.js`). 같은 외곽선 규칙: 선 색과 굵기를 맞춘 설정. 같은 화면의 캐릭터·바위·풀 비교 스크린숏 | `dress.js`, `main.js` |
 | 시간대 슬라이더로 조명·하늘·안개·후처리가 함께 바뀐다 | 6시·12시·18시·22시 스크린숏 4장. 슬라이더 하나가 M11의 `applyTime`으로 해·반구광·하늘·안개와 캐릭터의 `uNight`를 바꾸고, 그 결과가 M11의 composer(블룸·톤 매핑·LUT)를 거쳐 그려진다 | M11 모듈 |
@@ -257,7 +257,7 @@ excerpt: "캐릭터 트랙과 월드 트랙을 한 장면으로 합칩니다. �
 
 ## 실습 1: Blender 에셋 완성과 내보내기
 
-1. **캐릭터 파일을 정리합니다.** `character.blend`의 컬렉션 `Character`에 메시 `Body_LOD0`·`Body_LOD1`(M2의 `Body`를 M6에서 두 단계로 나눈 것)과 `Face`, 아마추어 하나(`Head`, `hair_1`~`hair_3` 뼈), 머리 축 엠프티 `HeadForward`·`HeadRight`를 함께 둡니다. 엠프티가 컬렉션 밖에 있으면 내보낸 파일에서 빠지고, M5의 `findHeadAxes`가 실패합니다. 셰이프 키 `Blink_L`, `Blink_R`, `Gaze_Left`, `Gaze_Right`(M2)는 0에서 쉬고, 액션은 `Idle`, `Walk`, `Cheer`(M6)입니다. 외곽선 방향을 구운 색 속성(M5)이 각 메시의 활성 색 속성이어야 합니다.
+1. **캐릭터 파일을 정리합니다.** `character.blend`의 컬렉션 `Character`에 메시 `Body_LOD0`·`Body_LOD1`(M2의 `Body`를 M6a에서 두 단계로 나눈 것)과 `Face`, 아마추어 하나(`Head`, `hair_1`~`hair_3` 뼈), 머리 축 엠프티 `HeadForward`·`HeadRight`를 함께 둡니다. 엠프티가 컬렉션 밖에 있으면 내보낸 파일에서 빠지고, M5의 `findHeadAxes`가 실패합니다. 셰이프 키 `Blink_L`, `Blink_R`, `Gaze_Left`, `Gaze_Right`(M2)는 0에서 쉬고, 액션은 `Idle`, `Walk`, `Attack`(M6a·M6b)입니다. `Run`과 망토는 선택이라 검사 목록에 넣지 않았습니다. 외곽선 방향을 구운 색 속성(M5)이 각 메시의 활성 색 속성이어야 합니다.
 2. **지역 파일을 정리합니다.** `region.blend`는 M12 그대로 `SEG_00`… 컬렉션과 `lod` 속성을 갖습니다. 캐릭터와 지역이 같은 단위(미터)인지 확인합니다. 캐릭터 키가 1.6m라면 문 높이는 2m 남짓이어야 합니다.
 3. **캐릭터 검사·내보내기 스크립트**를 `tools/export_character.py`로 저장합니다. 검사를 하나라도 통과하지 못하면 예외를 던지고 아무것도 내보내지 않습니다. 삼각형 예산 기본값 20000은 이 커리큘럼의 출발 가설이니 M1에서 정한 예산으로 바꿉니다.
 
@@ -271,7 +271,7 @@ if not argv:
 OUT = Path(argv[0]).resolve()
 BUDGET = int(dict(zip(argv[1::2], argv[2::2])).get("--budget", 20000))
 NAMES = {"Blink_L", "Blink_R", "Gaze_Left", "Gaze_Right",          # M2 셰이프 키
-         "Idle", "Walk", "Cheer",                                  # M6 클립
+         "Idle", "Walk", "Attack",                                 # M6a·M6b 클립
          "Body_LOD0", "Body_LOD1", "Face", "HeadForward", "HeadRight",
          "Head", "hair_1", "hair_2", "hair_3"}                     # 뼈
 
@@ -346,7 +346,7 @@ capstone/
 │   ├── main.js               장면 조립 (M13)
 │   ├── look/                 M5: toonShaders, toonMaterial, outline, toonBasic
 │   │                         M11: tod, materials, post · M13: dress.js
-│   ├── character/character.js    M6
+│   ├── character/character.js    M6b
 │   ├── world/loaders.js, segment-streamer.js, lod.js  M12
 │   └── perf/probe.js (M12), playtest-log.js (M13)
 ├── public/
@@ -364,7 +364,7 @@ capstone/
 | 파일 | `main.js`가 쓰는 이름 | 모듈 |
 | --- | --- | --- |
 | `look/toonMaterial.js`, `outline.js`, `toonBasic.js` | `loadToonMaps`, `createToonMaterial`, `kindOf`, `findHeadAxes`, `updateToonUniforms`, `createOutlineMaterial`, `addOutline`, `updateOutlineResolution`, `makeGradientMap` | M5 |
-| `character/character.js` | `makeCharacter`, `play`, `updateCharacter` | M6 |
+| `character/character.js` | `makeCharacter`, `play`, `updateCharacter` | M6b |
 | `look/tod.js`, `materials.js`, `post.js` | `sampleTime`, `applyTime`, `makeSky`, `makeComposer` | M11 |
 | `world/*.js`, `perf/probe.js` | `makeGLTFLoader`, `SegmentStreamer`, `buildLODs`, `createGrassTiles`, `applyQuality`, `QUALITY`, `PerfProbe`, `makePathReplay` | M12 |
 
@@ -405,7 +405,7 @@ import { NodeIO } from '@gltf-transform/core';
 const root = (await new NodeIO().read(process.argv[2] ?? 'build/raw/character.glb')).getRoot();
 const want = {
   morphs: ['Blink_L', 'Blink_R', 'Gaze_Left', 'Gaze_Right'],
-  clips: ['Idle', 'Walk', 'Cheer'],
+  clips: ['Idle', 'Walk', 'Attack'],
   nodes: ['Head', 'HeadForward', 'HeadRight', 'hair_1', 'hair_2', 'hair_3', 'Body_LOD0', 'Body_LOD1', 'Face'],
 };
 const have = {
@@ -440,7 +440,7 @@ process.exit(skins > 0 && !noOutline.length && Object.values(missing).every((l) 
 1. **렌더러·장면·카메라.** 품질 단계(`?q=low|medium|high`)는 URL에서 읽어 렌더러를 만들기 전에 정합니다. 안티에일리어싱은 만든 뒤에 바꿀 수 없습니다. 카메라의 먼 평면(1000)은 M11 하늘 구의 반지름(400)보다 멀어야 하늘이 잘리지 않습니다.
 2. **빛·하늘·후처리(M11).** three.js는 장면의 조명 수에 따라 셰이더를 컴파일하므로, 머티리얼이 처음 그려지기 전에 조명을 다 넣어 두면 다시 컴파일되는 일을 피합니다. 화면은 끝까지 M11의 composer로 그립니다.
 3. **공유 리소스.** 월드의 3단계 `gradientMap` 하나를 만들고, 구간을 해제할 때 지워지지 않도록 스트리머의 `keep`에 넣습니다. 캐릭터의 `ramp.png`와는 다른 객체입니다.
-4. **캐릭터(M6 + M5).** M6의 `makeCharacter`로 믹서와 spring bone을 만들고, `dressCharacter`로 M5 재질과 껍데기 외곽선을 입힙니다. 장면의 스타일 기준이므로 월드보다 먼저 넣습니다.
+4. **캐릭터(M6b + M5).** M6b의 `makeCharacter`로 믹서와 spring bone을 만들고, `dressCharacter`로 M5 재질과 껍데기 외곽선을 입힙니다. 장면의 스타일 기준이므로 월드보다 먼저 넣습니다.
 5. **구간 스트리머와 LOD(M12).** 구간이 준비되면 `dressWorld`로 재질을 `MeshToonMaterial`로 바꾸고 LOD를 조립합니다.
 6. **풀과 품질 단계.** 타일 풀을 만든 뒤 품질 단계를 적용합니다.
 7. **입력·측정·플레이 테스트 기록.** `?replay=`가 있으면 고정 경로를 재생하고, 끝나면 측정 보고서 JSON을 내려받게 합니다.
@@ -512,7 +512,7 @@ const { composer } = makeComposer(renderer, scene, camera);
 // 3. 월드 공유 리소스 (M5 기본 단계와 같은 3단계)
 const gradientMap = makeGradientMap([80, 170, 255]);
 const loader = makeGLTFLoader(renderer);
-// 4. 캐릭터 (M6 + M5)
+// 4. 캐릭터 (M6b + M5)
 const character = makeCharacter(await loader.loadAsync('assets/character.glb'));
 const materials = dressCharacter(character.root, await loadToonMaps('textures/character'), renderer);
 const head = findHeadAxes(character.root);
@@ -816,7 +816,7 @@ M12의 측정 프로토콜(고정 경로, 한 번에 하나의 변경, 3회 실�
 
 **완료 기준.** 앞의 "완료 기준을 증거로 바꾸기" 표의 여섯 줄에 모두 증거 파일이 있습니다.
 
-- [ ] **에셋 완성**: 캐릭터와 지역 에셋, 내보내기·압축 스크립트. `npm run assets`가 종료 코드 0으로 끝난다.
+- [ ] **에셋 완성**: 걷기 루프와 공격 액션 하나를 가진 캐릭터, 지역 에셋, 내보내기·압축 스크립트. `npm run assets`가 종료 코드 0으로 끝난다.
 - [ ] **장면 조립**: 셰이더·조명·후처리·애니메이션·구간 로딩 통합. 캐릭터와 월드가 같은 3단계 그림자·외곽선 규칙을 따르고, 시간대 슬라이더 하나가 조명·하늘·안개와 캐릭터의 밤 색을 바꾸며, 화면은 M11의 composer로 그린다.
 - [ ] **배포와 측정 보고서**: 플레이 테스트 기록, 두 기기 측정표, 출처·라이선스, 회고.
 
@@ -829,7 +829,7 @@ M12의 측정 프로토콜(고정 경로, 한 번에 하나의 변경, 3회 실�
 ## 정리
 
 - 캡스톤은 새 기법보다 합치는 순서와 끝났다는 증거를 배우는 모듈입니다. 수직 슬라이스(캐릭터·카메라·구간 하나·휴대폰)부터 만듭니다.
-- 에셋은 Blender 검사 스크립트를 통과해야만 내보내고, 압축 전 glb를 glTF-Transform으로 읽어 M2·M6의 이름과 외곽선 색 속성을 다시 확인합니다.
+- 에셋은 Blender 검사 스크립트를 통과해야만 내보내고, 압축 전 glb를 glTF-Transform으로 읽어 M2·M6a·M6b의 이름과 외곽선 색 속성을 다시 확인합니다.
 - 장면은 렌더러 → 빛·하늘·composer → 월드 gradientMap → 캐릭터 → 구간과 LOD → 풀과 품질 단계 → 측정 순서로 조립하고, 앞 모듈의 함수를 원래 이름 그대로 가져옵니다. "같은 그림"은 같은 텍스처가 아니라 같은 3단계 그림자와 외곽선 규칙입니다.
 - 길 찾기는 만든 사람이 판정할 수 없습니다. 첫 방문자 한 명의 궤적과 멈춘 지점이 레벨을 고칠 근거입니다.
 - 출처와 라이선스는 README의 표로 남기고, 호요버스 자료는 에셋이 아닌 참고 문헌으로 구분합니다.

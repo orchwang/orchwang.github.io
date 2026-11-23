@@ -68,11 +68,11 @@ excerpt: "M4의 Blender 룩을 three.js로 옮깁니다. MeshToonMaterial과 Out
 <figcaption>M5의 판정 기준은 M4 기준 렌더다. 같은 카메라와 빛 각도로 브라우저 렌더를 찍어, GLSL로 옮긴 룩이 Blender의 룩과 같은지 나란히 놓고 본다.</figcaption>
 </figure>
 
-> **HoYo-Style-3D-Overview** · [커리큘럼](/2026/11/21/hoyo-style-3d-overview-curriculum.html) · 이전: [M4 Blender에서 툰 셰이딩과 외곽선](/2026/11/21/hoyo-style-m4-toon-shading-outlines-blender.html) · 다음: [M6 캐릭터 애니메이션과 실시간 성능](/2026/11/21/hoyo-style-m6-character-animation-performance.html)
+> **HoYo-Style-3D-Overview** · [커리큘럼](/2026/11/21/hoyo-style-3d-overview-curriculum.html) · 이전: [M4 Blender에서 툰 셰이딩과 외곽선](/2026/11/21/hoyo-style-m4-toon-shading-outlines-blender.html) · 다음: [M6a 몸 동작, 키 포즈·타이밍·이동 루프](/2026/11/21/hoyo-style-m6-character-animation-performance.html)
 
 ## 이 모듈에서 할 일
 
-M4에서 만든 룩은 Blender 안에만 있습니다. 웹에서 돌리려면 같은 계산을 셰이더 코드로 다시 써야 합니다. 이 모듈은 캐릭터 트랙(M1~M6)의 다섯 번째 단계로, 그 일을 세 단계로 나눠 합니다.
+M4에서 만든 룩은 Blender 안에만 있습니다. 웹에서 돌리려면 같은 계산을 셰이더 코드로 다시 써야 합니다. 이 모듈은 캐릭터 트랙(M1~M6b)의 다섯 번째 단계로, 그 일을 세 단계로 나눠 합니다.
 
 1. three.js가 기본 제공하는 `MeshToonMaterial`과 `OutlineEffect`로 시작합니다.
 2. 공개 표준 MToon으로 넘어가 그림자 색·림 라이트·외곽선 폭을 표준 파라미터로 다룹니다.
@@ -958,7 +958,7 @@ renderer.setAnimationLoop(() => {
 ### 다음 학습 (Next Learning)
 
 - 이전: [M4 Blender에서 툰 셰이딩과 외곽선](/2026/11/21/hoyo-style-m4-toon-shading-outlines-blender.html)
-- 다음: [M6 캐릭터 애니메이션과 실시간 성능](/2026/11/21/hoyo-style-m6-character-animation-performance.html)
+- 다음: [M6a 몸 동작, 키 포즈·타이밍·이동 루프](/2026/11/21/hoyo-style-m6-character-animation-performance.html)
 - [커리큘럼으로 돌아가기](/2026/11/21/hoyo-style-3d-overview-curriculum.html)
 - 후속 세부 커리큘럼 후보: Toon-Shader-Lab-threejs(MeshToonMaterial에서 MToon, GLSL·TSL까지), Outline-Techniques(외곽선 방식 비교)
 

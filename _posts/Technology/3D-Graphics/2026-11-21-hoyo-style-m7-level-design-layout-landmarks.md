@@ -68,7 +68,7 @@ excerpt: "원신의 랜드마크 첫 목적지, 스타레일의 밀도 높은 �
 <figcaption>칠하기 전에 걷는다. 시작점에서 본 회색 상자 지역으로, 검사 표지의 값은 본문 검사표의 시작점 행(다음 목적지 보임, 랜드마크 29%)이다. 배치와 검사 방법은 이 커리큘럼의 설계다.</figcaption>
 </figure>
 
-> **HoYo-Style-3D-Overview** · [커리큘럼](/2026/11/21/hoyo-style-3d-overview-curriculum.html) · 이전: [M6 캐릭터 애니메이션과 실시간 성능](/2026/11/21/hoyo-style-m6-character-animation-performance.html) · 다음: [M8 지형과 풍경](/2026/11/21/hoyo-style-m8-terrain-landscape.html)
+> **HoYo-Style-3D-Overview** · [커리큘럼](/2026/11/21/hoyo-style-3d-overview-curriculum.html) · 이전: [M6b 2차 움직임, 액션 연출, 애니메이션 상태 머신](/2026/11/23/hoyo-style-m6b-secondary-motion-action-state-machine.html) · 다음: [M8 지형과 풍경](/2026/11/21/hoyo-style-m8-terrain-landscape.html)
 
 ## 이 모듈에서 할 일
 
@@ -445,7 +445,7 @@ print("exported", f"{out_dir}/greybox.glb")
 WebGLRenderer 기준이며 three.js r187에서 확인했습니다.
 
 1. GLB를 불러오고 `WP_`로 시작하는 노드를 이름순으로 모아 지점 목록을 만듭니다. Blender의 커스텀 속성은 glTF extras로 나가서 `userData.marker_prefix`로 읽힙니다.
-2. 캡슐 캐릭터(키 H)를 시작점에 두고, 아래로 쏜 `Raycaster`로 땅과 길의 높이를 찾아 세웁니다. M6의 캐릭터 GLB가 있다면 캡슐 대신 그것을 씁니다.
+2. 캡슐 캐릭터(키 H)를 시작점에 두고, 아래로 쏜 `Raycaster`로 땅과 길의 높이를 찾아 세웁니다. M6b의 캐릭터 GLB가 있다면 캡슐 대신 그것을 씁니다.
 3. 카메라는 Blender 검사 카메라와 같게 둡니다. 캐릭터 4m 뒤, 눈높이 1m 위입니다. three.js의 `fov`는 세로 시야각이므로, Blender의 가로 60도를 16:9에서 세로로 바꾼 35.98도를 씁니다.
 4. `W`/`S`로 앞뒤, `A`/`D`로 방향을 바꿔 직접 걷고, `P`를 누르면 지점을 따라 자동으로 걷습니다. 지점에 도착할 때마다 카메라를 다음 장소의 표지 쪽으로 돌리고 1.5초 멈춘 뒤 검사 결과를 콘솔에 한 줄씩 남깁니다. 이 멈춘 화면이 지점별 스크린샷입니다.
 5. 검사는 `Vector3.project(camera)`로 표지를 NDC(-1~1)로 바꿔 화면 안인지 보고([비HoYo 공식] [Vector3](https://threejs.org/docs/pages/Vector3.html)), `Raycaster`의 `far`를 표지까지의 거리로 줄여 사이에 무엇이 있는지 봅니다([비HoYo 공식] [Raycaster](https://threejs.org/docs/pages/Raycaster.html)).
@@ -615,7 +615,7 @@ renderer.setAnimationLoop((now) => {
 
 ### 다음 학습 (Next Learning)
 
-- 이전: [M6 캐릭터 애니메이션과 실시간 성능](/2026/11/21/hoyo-style-m6-character-animation-performance.html)
+- 이전: [M6b 2차 움직임, 액션 연출, 애니메이션 상태 머신](/2026/11/23/hoyo-style-m6b-secondary-motion-action-state-machine.html)
 - 다음: [M8 지형과 풍경](/2026/11/21/hoyo-style-m8-terrain-landscape.html)
 - [커리큘럼으로 돌아가기](/2026/11/21/hoyo-style-3d-overview-curriculum.html)
 - 후속 세부 커리큘럼 제안: F8 **Level-Design-for-Exploration**(동선도, 랜드마크와 시야선, 허브 레이아웃, 플레이 테스트), F9 **Stylized-Terrain-and-Landscape**(그레이박스 위에 지형 얹기)

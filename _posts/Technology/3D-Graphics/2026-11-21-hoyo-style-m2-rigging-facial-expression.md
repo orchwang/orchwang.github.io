@@ -104,7 +104,7 @@ excerpt: "몸은 뼈대와 스킨 웨이트로, 얼굴은 셰이프 키로 움�
 
 M1에서 만든 메시는 아직 조각상입니다. 이 모듈에서 그 조각상을 움직이게 만듭니다. 몸은 **뼈대(armature)와 스킨 웨이트**로, 얼굴은 **셰이프 키(블렌드 셰이프)**로 움직입니다. 실시간 게임과 glTF가 공통으로 기대하는 방식이고, three.js에서는 각각 `SkinnedMesh`와 모프 타깃이 됩니다.
 
-캐릭터 트랙(M1~M6)에서 M2는 룩보다 **배관**에 가깝습니다. 그래도 여기서 정한 머리 뼈의 방향 축이 M3의 SDF 얼굴 맵과 M5의 얼굴 그림자 셰이더로 그대로 넘어갑니다. 축이 틀리면 나중에 얼굴 그림자가 엉뚱한 쪽으로 떨어집니다. 커리큘럼의 어림 소요는 24시간입니다.
+캐릭터 트랙(M1~M6b)에서 M2는 룩보다 **배관**에 가깝습니다. 그래도 여기서 정한 머리 뼈의 방향 축이 M3의 SDF 얼굴 맵과 M5의 얼굴 그림자 셰이더로 그대로 넘어갑니다. 축이 틀리면 나중에 얼굴 그림자가 엉뚱한 쪽으로 떨어집니다. 커리큘럼의 어림 소요는 24시간입니다.
 
 ```mermaid
 flowchart TB
@@ -123,6 +123,7 @@ flowchart TB
 3. 깜빡임·기본 입 모양·감정 3~5종의 표정 셰이프 키를 만들고, 좌우 대칭 키를 코드로 짝지어 만든 뒤, 두 깜빡임 키를 속성 하나로 묶는 드라이버를 건다.
 4. 머리 뼈의 앞·오른쪽 방향을 엠프티로 내보내, three.js에서 월드 공간 벡터로 읽는다.
 5. 지오메트리 노드나 드라이버로만 흉내 낸 몸 변형이 glTF로 나가지 않는 이유를 설명하고, glTF 왕복 검사로 확인한다.
+6. 같은 셰이프 키를 시간에 따라 움직여, 눈 깜빡임·감정 전환(교차 페이드)·입 모양 순서를 키프레임 클립으로 만든다.
 
 ## 개념: 몸은 뼈대, 얼굴은 셰이프 키
 
@@ -607,12 +608,151 @@ three.js r187에서 확인한 값입니다. Node에서 `GLTFLoader.parseAsync()`
 
 **드라이버와 보정 셰이프를 three.js로 옮길 때.** glTF에는 "속성 하나로 두 키를 움직인다"나 "관절 각도로 셰이프 키를 섞는다"는 관계가 없습니다. Blender에서 드라이버로 만든 조합은 샘플링된 애니메이션 값으로만 남고, 이 모듈은 그 채널도 뺐습니다. 그래서 같은 관계를 코드로 다시 씁니다. 위 `main.js`의 자동 깜빡임이 `Blink_L`과 `Blink_R`에 같은 값을 넣는 두 줄이 `blink` 드라이버의 웹 버전입니다. 보정 키도 같습니다. 렌더 루프에서 뼈의 회전 각도를 읽어 `setExpression()`으로 보정 키 값을 직접 넣습니다. 이것이 Character Joint Fix를 웹에서 흉내 내는 가장 짧은 길입니다.
 
+## 시간에 따른 표정: 깜빡임, 감정 전환, 입 모양
+
+셰이프 키는 만들어 두기만 하면 정지 표정입니다. 얼굴이 살아 보이려면 **같은 키 값을 시간에 따라 움직이는 클립**이 필요합니다. 새 키를 만들 필요는 없습니다. 위에서 만든 `Blink_L`, `Blink_R`과 앞 절에서 손으로 만들기로 한 `Joy`, `Sad`, `Mouth_A`~`Mouth_O`의 `value`에 키프레임을 찍습니다. 판단 기준은 세 가지입니다.
+
+1. **깜빡임은 닫는 쪽이 빠르고 여는 쪽이 느립니다.** 24fps에서 3프레임에 닫고, 1프레임 머무르고, 5프레임에 엽니다. 간격은 3~5초 사이에서 흔들고, 가끔 한 번 더 깜빡이게 합니다. 일정한 주기로 깜빡이면 기계처럼 보입니다.
+2. **감정 전환은 교차 페이드입니다.** 앞 감정을 1에서 0으로, 뒤 감정을 0에서 1로 같은 구간에 내리고 올립니다. 합이 1로 유지되면 중간에 표정이 풀리거나 겹쳐 터지지 않습니다. 12프레임(0.5초) 안팎이 읽기 쉽습니다.
+3. **입 모양은 겹쳐 이어 붙입니다.** 모음 하나를 4프레임쯤 유지하고, 다음 모음이 시작될 때 앞 모음이 아직 조금 남도록 합니다. 칸칸이 끊어 켜고 끄면 입이 깜박거립니다.
+
+아래 스크립트는 위의 `m2_rig_test.py`가 저장한 `m2_rig_test.blend`를 열어 이 세 가지를 키프레임으로 만듭니다. 시험 리그에는 `Joy`, `Sad`, `Mouth_*` 키가 아직 없으므로, 없는 이름만 변위가 0인 자리표시 키로 만들어 타이밍부터 확인합니다. 내 캐릭터에서는 같은 이름으로 손으로 조각한 키가 이미 있으니 이 단계는 건너뜁니다. `Blink_L`과 `Blink_R`은 `blink` 드라이버가 값을 쥐고 있어 키프레임을 직접 찍지 못하므로, 아마추어의 `blink` 속성에 키를 찍습니다. 얼굴 클립은 몸 클립(`Idle_Sway`)과 따로 `Face_Blink`, `Face_Expression` 액션으로 둡니다. 그래야 몸과 얼굴을 섞어 쓸 수 있습니다.
+
+```python
+import random
+import sys
+from pathlib import Path
+
+import bpy
+from bpy_extras import anim_utils
+
+argv = sys.argv[sys.argv.index("--") + 1:]
+SRC, OUT = Path(argv[0]), Path(argv[1])
+bpy.ops.wm.open_mainfile(filepath=str(SRC))
+scene = bpy.context.scene
+scene.render.fps = 24
+scene.frame_start, scene.frame_end = 1, 300
+rig, face = bpy.data.objects["Rig"], bpy.data.objects["Face"]
+blocks = face.data.shape_keys.key_blocks
+
+PLACEHOLDERS = ("Joy", "Sad", "Mouth_A", "Mouth_I", "Mouth_U", "Mouth_E", "Mouth_O")
+for name in PLACEHOLDERS:
+    if name not in blocks:
+        face.shape_key_add(name=name, from_mix=False).value = 0.0
+
+idle = rig.animation_data.action
+idle.use_fake_user = True
+
+def ramp(owner, data_path, points, setter):
+    for frame, value in points:
+        setter(value)
+        owner.keyframe_insert(data_path, frame=frame)
+
+def key_blink(frame, value):
+    ramp(rig, '["blink"]', [(frame, value)], lambda v: rig.__setitem__("blink", v))
+
+def key_shape(name, points):
+    kb = blocks[name]
+    ramp(kb, "value", points, lambda v: setattr(kb, "value", v))
+
+rig.animation_data.action = bpy.data.actions.new("Face_Blink")
+rig.animation_data.action.use_fake_user = True
+rng = random.Random(7)
+frame = 1
+key_blink(frame, 0.0)
+while True:
+    frame += rng.randint(72, 120)
+    if frame > 285:
+        break
+    starts = [frame]
+    if rng.random() < 0.2:
+        starts.append(frame + 14)
+    for s in starts:
+        key_blink(s, 0.0)
+        key_blink(s + 3, 1.0)
+        key_blink(s + 4, 1.0)
+        key_blink(s + 9, 0.0)
+
+key_shape("Joy", [(1, 0.0), (25, 0.0), (37, 1.0), (97, 1.0), (109, 0.0)])
+key_shape("Sad", [(1, 0.0), (97, 0.0), (109, 1.0), (169, 1.0), (181, 0.0)])
+
+for i, vowel in enumerate("AIUEO"):
+    s = 30 + i * 6
+    key_shape(f"Mouth_{vowel}", [(s - 2, 0.0), (s, 1.0), (s + 3, 1.0), (s + 5, 0.0)])
+
+face.data.shape_keys.animation_data.action.name = "Face_Expression"
+face.data.shape_keys.animation_data.action.use_fake_user = True
+
+def channels(action, owner):
+    slot = owner.animation_data.action_slot
+    bag = anim_utils.action_get_channelbag_for_slot(action, slot)
+    return {fc.data_path: len(fc.keyframe_points) for fc in bag.fcurves}
+
+for action, owner in ((rig.animation_data.action, rig), (face.data.shape_keys.animation_data.action, face.data.shape_keys)):
+    print(f"[clip] {action.name} frames={tuple(int(x) for x in action.frame_range)} keys={channels(action, owner)}")
+
+def sample(frame):
+    scene.frame_set(frame)
+    ev = face.evaluated_get(bpy.context.evaluated_depsgraph_get()).data.shape_keys.key_blocks
+    return {n: round(ev[n].value, 2) for n in ("Blink_L", "Blink_R", "Joy", "Sad", "Mouth_A", "Mouth_I")}
+
+blinks = [f for f in range(1, 291) if sample(f)["Blink_L"] > 0.99]
+print("[blink] closed frames:", blinks)
+for f in (30, 36, 37, 100, 103, 109, 175):
+    print(f"[sample] frame {f}: {sample(f)}")
+assert all(sample(f)["Blink_L"] == sample(f)["Blink_R"] for f in range(1, 300, 7))
+
+OUT.mkdir(parents=True, exist_ok=True)
+bpy.ops.export_scene.gltf(filepath=str(OUT / "face_anim.glb"), export_format="GLB",
+                          export_morph_animation=True)
+print("[export]", (OUT / "face_anim.glb").stat().st_size, "bytes")
+```
+
+실행은 M2 스크립트 뒤에 이어서 합니다.
+
+```bash
+blender --factory-startup -b --python m2_face_anim.py -- ./out/m2_rig_test.blend ./out_face
+```
+
+Blender 5.3에서 실행한 결과입니다. `Face_Blink`에는 `blink` 키가 13개, `Face_Expression`에는 `Joy`·`Sad` 5개씩과 `Mouth_*` 4개씩이 들어갔습니다. 깜빡임으로 완전히 닫힌 프레임은 96·97, 193·194, 269·270이었고, 아래 표는 프레임을 옮겨 가며 평가된 값을 읽은 것입니다.
+
+| 프레임 | `Blink_L` / `Blink_R` | `Joy` | `Sad` | 비고 |
+| --- | --- | --- | --- | --- |
+| 36 | 0.00 / 0.00 | 0.98 | 0.00 | `Mouth_I`가 1.0 |
+| 100 | 0.35 / 0.35 | 0.84 | 0.16 | 깜빡임 도중, 교차 페이드 시작 직후 |
+| 103 | 0.00 / 0.00 | 0.50 | 0.50 | 교차 페이드 한가운데 |
+| 109 | 0.00 / 0.00 | 0.00 | 1.00 | 전환 끝 |
+
+`Joy`와 `Sad`의 합이 전환 구간에서 1로 유지되었고, `Blink_R`은 드라이버를 거쳐 샘플한 모든 프레임에서 `Blink_L`과 같은 값이었습니다. 키 사이는 Blender 기본 보간(베지어)이라 프레임 30의 `Joy`는 0.38처럼 선형이 아닌 값이 나옵니다. 이 타이밍은 눈으로 보며 고칠 시작점일 뿐입니다.
+
+**glTF로 내보낼 때.** M2의 내보내기는 `export_morph_animation=False`였습니다. 얼굴 클립을 `.glb`에 싣는 이 절은 이 옵션을 켭니다. 위 스크립트가 켜고 내보낸 `.glb`에서 `Face_Expression`은 `Face`의 `weights` 채널 하나로 실렸고, `targetNames`는 `Blink_L`, `Gaze_Left`, `Gaze_Right`, `Blink_R`, `Joy`, `Sad`, `Mouth_A`~`Mouth_O` 열한 개였습니다. `Face_Blink`는 드라이버가 샘플링된 `weights` 채널을 실었고, `Idle_Sway`에도 `weights` 채널이 함께 실렸습니다. 이 `.glb`를 three.js에서 재생해 보지는 않았습니다.
+
+three.js에서는 **한 키의 주인을 하나만** 정합니다. 클립으로 재생하면 믹서가 값을 쓰고, 코드로 움직이면 `setExpression()`이 값을 씁니다. 둘이 같은 키를 쓰면 다툽니다. 코드로 움직이기로 했다면 위 `blinkValue()`의 대칭 사인 곡선 대신, 닫기와 열기의 속도를 따로 두는 곡선과 감정 교차 페이드를 쓸 수 있습니다.
+
+```js
+export function blinkCurve(t, close = 0.125, hold = 0.04, open = 0.21) {
+  if (t < 0 || t > close + hold + open) return 0;
+  if (t < close) return t / close;
+  if (t < close + hold) return 1;
+  return 1 - (t - close - hold) / open;
+}
+
+export function crossfade(t, duration = 0.5) {
+  const x = Math.min(Math.max(t / duration, 0), 1);
+  const e = x * x * (3 - 2 * x);
+  return [1 - e, e];
+}
+```
+
+`blinkCurve(0.0625)`는 0.5(닫는 중간), `blinkCurve(0.15)`는 1(닫힌 채 유지), `crossfade(0.25)`는 `[0.5, 0.5]`를 돌려 주는 것을 Node에서 확인했습니다. 렌더 루프에서는 깜빡임 시작 시각을 기준으로 `t`를 계산해 `Blink_L`·`Blink_R`에 같은 값을 넣고, 감정은 `crossfade()`의 두 값을 이전·다음 감정 키에 넣습니다.
+
 ## 산출물과 완료 기준
 
-**산출물.** 내 캐릭터의 `.blend`(뼈대, 웨이트, 표정 셰이프 키와 이를 조합하는 드라이버, 머리 방향 엠프티), 내보낸 `.glb`, 그리고 걷기 또는 대기 클립을 재생하며 표정 슬라이더와 머리 축 화살표를 보여 주는 three.js 디버그 페이지입니다. 관절별 웨이트 수정 기록을 함께 남깁니다.
+**산출물.** 내 캐릭터의 `.blend`(뼈대, 웨이트, 표정 셰이프 키와 이를 조합하는 드라이버, 깜빡임·감정 전환·입 모양 키프레임 클립, 머리 방향 엠프티), 내보낸 `.glb`, 그리고 걷기 또는 대기 클립을 재생하며 표정 슬라이더와 머리 축 화살표를 보여 주는 three.js 디버그 페이지입니다. 관절별 웨이트 수정 기록을 함께 남깁니다.
 
 - [ ] **뼈대와 웨이트**: 어깨·팔꿈치·무릎·목 변형 검사
 - [ ] **표정 셰이프 키**: 깜빡임·입 모양·감정 세트, 좌우 대칭 처리
+- [ ] **표정 클립**: 깜빡임 타이밍, 감정 교차 페이드, 입 모양 순서를 키프레임으로 확인
 - [ ] **glTF 왕복 검사**: three.js에서 스킨과 모프 타깃이 Blender와 같게 움직이는지 확인
 
 ## jian-adventure 노트
@@ -623,6 +763,7 @@ three.js r187에서 확인한 값입니다. Node에서 `GLTFLoader.parseAsync()`
 
 - 몸은 뼈대와 스킨 웨이트, 얼굴은 셰이프 키로 만듭니다. 그래야 glTF를 거쳐 three.js의 `SkinnedMesh`와 모프 타깃으로 그대로 넘어갑니다.
 - 붕괴3rd 발표는 표정을 블렌드 셰이프로 만들고 관절 각도로 보정 셰이프를 섞습니다([공식] [Unite Tokyo 2018 슬라이드](https://docswell.com/s/UnityJapan/KWLQP5-unite-tokyo-20183rd)). 드라이버는 glTF로 건너가지 않으므로 웹에서는 그 관계를 코드로 다시 씁니다.
+- 표정은 만들고 끝이 아니라 시간에 따라 움직여야 살아 보입니다. 깜빡임은 닫기를 빠르게, 감정 전환은 합이 1인 교차 페이드로, 입 모양은 겹쳐 이어 붙입니다.
 - 자동 웨이트는 출발점입니다. 관절을 각도별로 굽혀 보고 고친 기록이 이 모듈의 핵심 산출물입니다.
 - 머리 뼈의 roll을 정리하고 앞·오른쪽 엠프티를 심어 두면, 얼굴 그림자 셰이더가 좌표계 변환을 몰라도 머리 방향을 읽습니다.
 
