@@ -39,6 +39,7 @@ assets/images/
 | Hand-authored SVG | `pixel/*.svg` | Heading sigils, dividers, checkbox stamp, scroll-top |
 | Orc mascot set (B&W line-art) | `avatar/*-orc.webp` (+ `front-orc.png`) | Crest=`front`, hero=`laugh`, 404=`struggling`, empty-state=`soap`, footer=`side`, empty-search=`yawn`; `crying` spare; `santa` seasonal |
 | Logo | `logo/orchwang.png` | Original line-art mark (kept; chrome uses the avatar bust) |
+| User-supplied four-view body reference (2026-12-01; creator/license unverified) | `3d-graphics/character-turnaround-reference.webp` (lossless, 1774×887) | HoYo illustration→3D study; full uncropped figure, no claim of redistribution rights |
 
 **Avatar pipeline:** masters in `~/Downloads/orc-avatars/` (mixed white-bg JPEG + transparent PNG).
 **Transparent + size-normalized** in one pass — flatten to white (fills any interior holes,
