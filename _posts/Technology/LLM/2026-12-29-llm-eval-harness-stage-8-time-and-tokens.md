@@ -36,7 +36,7 @@ excerpt: "평가 한 번에 약 6분이 걸리고 그중 58%가 LLM 채점이었
 <figcaption>빨라졌는지만 보지 않고 점수가 그대로인지 함께 확인했습니다.</figcaption>
 </figure>
 
-이 글은 [LLM Eval Harness Project Curriculum](/2026/11/17/llm-eval-harness-project-curriculum.html)의 8단계 기록입니다. [6단계](/2026/12/29/llm-eval-harness-stage-6-prompt-regression.html)에서 프롬프트 두 개를 비교하는 데 실행 10번, 약 50분이 들었습니다. 그 시간이 어디로 가는지 봅니다. 7단계는 사람 채점이 필요해 아직 진행 중이고, 이 단계는 그 결과가 없어도 할 수 있습니다.
+이 글은 [LLM Eval Harness Project Curriculum](/2026/11/17/llm-eval-harness-project-curriculum.html)의 8단계 기록입니다. [6단계](/2026/12/29/llm-eval-harness-stage-6-prompt-regression.html)에서 프롬프트 두 개를 비교하는 데 실행 10번, 약 50분이 들었습니다. 그 시간이 어디로 가는지 봅니다. [7단계](/2026/12/29/llm-eval-harness-stage-7-human-agreement.html)는 사람 채점이 남아 있고, 이 단계는 그 결과가 없어도 할 수 있습니다.
 
 ## 목표와 완료 기준
 
@@ -209,7 +209,7 @@ excerpt: "평가 한 번에 약 6분이 걸리고 그중 58%가 LLM 채점이었
 
 ## 다음 단계로 넘기는 것
 
-- 남은 일은 7단계의 사람 채점입니다. 자동 채점을 얼마나 믿을 수 있는지는 아직 답하지 못했습니다.
+- 남은 일은 [7단계](/2026/12/29/llm-eval-harness-stage-7-human-agreement.html)의 사람 채점입니다. Claude로 다시 채점한 참고 결과는 있지만, 자동 채점이 사람의 판단과 맞는지는 아직 답하지 못했습니다.
 - 지금까지의 답은 이렇습니다. 프롬프트를 바꿨을 때 **나빠진 것은 숫자로 잡을 수 있었습니다.** 6단계의 v3가 그 예입니다. 좋아진 것을 보여 주기에는 질문 세트가 너무 쉬웠습니다. 다음 질문 세트에는 지금 챗봇이 틀리는 유형의 질문이 더 필요합니다.
 
 ### 다음 학습 (Next Learning)

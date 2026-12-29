@@ -289,6 +289,8 @@ flowchart TD
 
 **기록할 결과.** 채점기별 일치율과 kappa, 자동 채점이 체계적으로 틀리는 유형(장황한 답에 후함, 표현이 다른 정답에 박함, 지어낸 답을 못 잡음 등), 그리고 **"이 채점기는 이런 판단에는 믿고 이런 판단에는 사람이 본다"**는 결론. 사람 채점도 흔들리므로, 같은 답변을 시간을 두고 다시 채점해 본 결과도 남깁니다.
 
+> [7단계 포스트](/2026/12/29/llm-eval-harness-stage-7-human-agreement.html)에 Claude가 대신 채점한 참고 결과를 기록했습니다. 사람 점수가 아니므로 아래 항목은 체크하지 않습니다.
+
 - [ ] **사람 채점**: 채점 기준표 작성, 답변 묶음에 사람 점수 부여
 - [ ] **일치율 계산**: 사람 점수 vs 키워드·LLM 채점기 일치율·kappa, 어긋난 사례 분류
 - [ ] **신뢰 범위 결론**: 자동 채점을 믿을 판단과 사람 검토가 필요한 판단 구분
@@ -354,8 +356,8 @@ flowchart TD
 - [4단계 · 키워드 채점기와 LLM 채점기](/2026/12/29/llm-eval-harness-stage-4-graders.html)
 - [5단계 · 평가 러너와 기준선](/2026/12/29/llm-eval-harness-stage-5-runner-and-baseline.html)
 - [6단계 · 프롬프트 변경의 회귀 잡기](/2026/12/29/llm-eval-harness-stage-6-prompt-regression.html)
+- [7단계 · Claude로 다시 채점해 본 자동 채점기](/2026/12/29/llm-eval-harness-stage-7-human-agreement.html) (사람 채점은 남아 있음)
 - [8단계 · 시간과 토큰이 쓰이는 곳](/2026/12/29/llm-eval-harness-stage-8-time-and-tokens.html)
-- 7단계 · 사람 점수와 자동 채점의 일치율 (사람 채점을 기다리는 중)
 - [Mini GPT From Scratch Curriculum](/2026/11/17/mini-gpt-from-scratch-curriculum.html) — LLM 내부를 직접 만들어 보는 짝 프로젝트
 - [CS336 12강 — 평가](/2026/06/26/cs336-lecture-12-evaluation.html) — 평가 설계의 개념적 배경
 - [판단의 계보 — LLM-as-Judge](/2026/09/21/jev-lineage-of-judgment-llm-as-judge.html) — LLM 채점기의 계보와 한계
