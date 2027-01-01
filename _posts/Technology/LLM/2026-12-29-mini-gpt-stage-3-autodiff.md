@@ -68,7 +68,7 @@ flowchart TD
 
 ## 만든 것
 
-엔진은 [`ts/src/autodiff.ts`](https://github.com/hwangjongtaek/orc-mini-gpt/blob/main/ts/src/autodiff.ts) 한 파일입니다. 클래스 `Value`가 숫자 하나를 감쌉니다. 값(`data`), 기울기(`grad`), 이 값을 만든 부모 노드, 그리고 부모에게 기울기를 나눠 주는 함수를 갖습니다.
+엔진은 [`ts/src/autodiff.ts`](https://github.com/hwangjongtaek/orc-mini-gpt/blob/main/ts/src/autodiff.ts) 한 파일입니다. `Value`는 값(`data`), 호출 간 누적 기울기(`grad`), 이번 역전파에만 쓰는 기울기(`#pending`), 부모 노드와 역방향 함수를 갖습니다.
 
 ### 연산 하나는 값과 역방향 규칙의 묶음입니다
 
@@ -78,8 +78,8 @@ flowchart TD
 mul(other: Value | number): Value {
   const b = Value.of(other);
   return new Value(this.data * b.data, [this, b], (grad) => {
-    this.grad += grad * b.data;
-    b.grad += grad * this.data;
+    this.#pending += grad * b.data;
+    b.#pending += grad * this.data;
   });
 }
 ```
@@ -88,7 +88,7 @@ mul(other: Value | number): Value {
 tanh(): Value {
   const out = Math.tanh(this.data);
   return new Value(out, [this], (grad) => {
-    this.grad += grad * (1 - out * out);
+    this.#pending += grad * (1 - out * out);
   });
 }
 ```
@@ -102,8 +102,13 @@ tanh(): Value {
 ```typescript
 backward(): void {
   const order = this.topologicalOrder().reverse();
-  this.grad += 1;
-  for (const node of order) node.#backward(node.grad);
+  this.#pending = 1;
+  for (const node of order) {
+    const passGradient = node.#pending;
+    node.#pending = 0;
+    node.grad += passGradient;
+    node.#backward(passGradient);
+  }
 }
 ```
 
@@ -233,7 +238,9 @@ export function pairLoss(center: readonly Value[], targets: readonly (readonly V
 
 2단계 코드는 `log1p`로 식을 바꿔 써서 같은 점수에서도 800을 냅니다. 이번 학습에서는 이런 점수가 나오지 않아 엔진을 고치지 않았습니다. PyTorch가 시그모이드와 로그를 합친 `logsigmoid`를 따로 두는 이유를 여기서 확인했습니다.
 
-**기울기 누적 버그는 실제로 겪지 않았습니다.** 커리큘럼에는 대표적인 실패로 적어 뒀지만 처음부터 `+=`로 썼습니다. 대신 검사가 이런 버그를 잡을 수 있는지 확인하려고 엔진 소스를 한 줄씩 일부러 망가뜨렸습니다.
+**한 번의 호출에서 기울기를 덮어쓰지는 않았지만, 두 번 호출하면 이전 기울기가 다시 전파됐습니다.** `x=2`에서 `y=x*x`의 `backward()`를 두 번 호출하면 `x.grad`는 4에서 8이 되어야 합니다. 초기 구현은 12를 냈습니다. 지금은 이번 호출의 기울기만 부모로 보내고 공개 `grad`에는 그 값을 누적합니다. 기존 학습은 스텝마다 새 그래프를 사용하므로 이 문제의 영향을 받지 않았습니다.
+
+한 호출 안에서 기울기를 덮어쓰는 오류도 검사가 잡는지 확인했습니다. 다음은 엔진 소스를 한 줄씩 바꾼 실험입니다.
 
 | 일부러 넣은 오류 | 검사에 걸린 식 | `x*x + x` (x=3, 정답 7) |
 | --- | --- | --- |
@@ -254,7 +261,7 @@ export function pairLoss(center: readonly Value[], targets: readonly (readonly V
 
 ## 내 코드로 설명하기
 
-**`backward()`는 무엇을 하나요?** 출력에서 시작합니다. 출력이 자기 자신에게 주는 기울기는 1입니다. `topologicalOrder()`를 뒤집은 순서로 노드를 돌면서 각 노드의 역방향 함수를 부릅니다. 함수는 자기에게 모인 `grad`에 그 연산의 미분값을 곱해 부모의 `grad`에 더합니다. 이 곱셈이 연쇄 법칙이고, 더하기는 "x가 여러 길로 출력에 영향을 주면 영향을 합한다"는 규칙입니다.
+**`backward()`는 무엇을 하나요?** 출력의 `#pending`을 1로 놓고 위상 정렬의 역순으로 순회합니다. 각 노드는 이번 호출에서 받은 `#pending`을 자신의 `grad`에 더합니다. 역방향 함수는 그 값에 연산의 미분값을 곱해 부모의 `#pending`에 더합니다. 곱셈은 연쇄 법칙이고, 더하기는 같은 노드에 닿는 여러 경로의 기울기를 합치는 연산입니다.
 
 **왜 순서를 뒤집어야 하나요?** `x*x + x`에서 `x*x` 노드는 덧셈 노드에게 기울기를 받은 다음에야 x에게 나눠 줄 수 있습니다. 순서를 뒤집지 않은 엔진은 이 식에서 7 대신 1을 냈습니다. 곱셈 노드의 기울기가 아직 0일 때 역방향 함수가 실행돼 3 + 3이 사라졌기 때문입니다.
 

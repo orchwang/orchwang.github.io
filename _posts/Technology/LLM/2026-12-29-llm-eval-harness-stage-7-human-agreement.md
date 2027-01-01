@@ -52,7 +52,7 @@ excerpt: "답 40개를 자동 점수를 모르는 Claude가 다시 채점했습�
 
 - [`labels/rubric.md`](https://github.com/hwangjongtaek/orc-llm-evaluator/blob/main/labels/rubric.md): 0점, 1점, 2점의 기준표입니다. LLM 채점기와 같은 눈금을 씁니다.
 - [`labels/sheet-v1.json`](https://github.com/hwangjongtaek/orc-llm-evaluator/blob/main/labels/sheet-v1.json): 채점할 답 40개입니다. 질문마다 저장된 실행 하나를 무작위로 골라 그 답을 넣고 순서를 섞었습니다.
-- [`src/label.ts`](https://github.com/hwangjongtaek/orc-llm-evaluator/blob/main/src/label.ts): 사람이 채점할 때 쓰는 CLI입니다. 답을 하나씩 보여 주고 점수를 받습니다. 자동 점수는 보여 주지 않습니다.
+- [`src/label.ts`](https://github.com/hwangjongtaek/orc-llm-evaluator/blob/main/src/label.ts): 사람이 채점할 때 쓰는 CLI입니다. 답을 하나씩 보여 주고 점수를 받습니다. 자동 점수는 보여 주지 않습니다. 이어서 채점하거나 보고서를 만들 때 답안지의 내용 해시와 채점 차수가 일치해야 합니다.
 - [`src/agreement.ts`](https://github.com/hwangjongtaek/orc-llm-evaluator/blob/main/src/agreement.ts): 일치율을 계산합니다.
 - [`labels/claude-pass-1.jsonl`](https://github.com/hwangjongtaek/orc-llm-evaluator/blob/main/labels/claude-pass-1.jsonl), [`claude-pass-2.jsonl`](https://github.com/hwangjongtaek/orc-llm-evaluator/blob/main/labels/claude-pass-2.jsonl): 이번에 Claude가 매긴 점수와 메모입니다.
 

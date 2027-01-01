@@ -43,7 +43,7 @@ excerpt: "문서 안 질문 24개와 문서 밖 질문 16개로 시험지를 만
 
 ## 만든 것
 
-질문 세트는 [`questions/v1.json`](https://github.com/hwangjongtaek/orc-llm-evaluator/blob/main/questions/v1.json) 파일 하나입니다. 문서 안 질문은 이렇게 생겼습니다.
+기존 실험의 질문 세트는 [`questions/v1.json`](https://github.com/hwangjongtaek/orc-llm-evaluator/blob/main/questions/v1.json)입니다. 문서 안 질문은 이렇게 생겼습니다.
 
 ```json
 {
@@ -57,7 +57,7 @@ excerpt: "문서 안 질문 24개와 문서 밖 질문 16개로 시험지를 만
 }
 ```
 
-`keywords`는 묶음의 목록입니다. 묶음 하나가 "답에 꼭 있어야 하는 사실" 하나이고, 묶음 안의 단어는 같은 뜻의 다른 표기입니다. 4단계의 키워드 채점기가 이 목록을 씁니다.
+`keywords`는 묶음의 목록입니다. 묶음 안의 단어는 같은 사실이나 같은 대안을 가리키는 다른 표현입니다. 보통은 모든 묶음이 필요합니다. 여러 대안 중 일부만 맞혀도 되는 질문은 만점에 필요한 묶음 수를 `keywordMinimum`으로 지정합니다.
 
 문서 밖 질문에는 기대 답 대신 기대 행동과, 정말로 문서에 없음을 확인할 패턴을 적습니다.
 
@@ -84,10 +84,10 @@ excerpt: "문서 안 질문 24개와 문서 밖 질문 16개로 시험지를 만
 
 - 근거 문장이 적어 둔 절에 글자 그대로 있는가
 - 기대 답 자신이 키워드 채점에서 만점을 받는가
-- 문서 밖 질문의 답이 문서 묶음 678개 절 어디에도 없는가
-- 파일의 해시가 [`questions/versions.json`](https://github.com/hwangjongtaek/orc-llm-evaluator/blob/main/questions/versions.json)에 적힌 값과 같은가
+- 문서 밖 질문에 적어 둔 부재 패턴이 문서 묶음 678개 절에서 발견되지 않는가
+- 세트의 해시가 [`questions/versions.json`](https://github.com/hwangjongtaek/orc-llm-evaluator/blob/main/questions/versions.json)에 적힌 값과 같은가
 
-마지막 검사가 버전을 지킵니다. 질문에 공백 하나를 더 넣어 보니 "content is frozen; a change needs a new version file" 테스트가 실패했습니다. 고치려면 `v2.json`을 새로 만들어야 합니다.
+마지막 검사가 버전을 지킵니다. `v1`에 공백 하나를 추가해도 테스트가 실패합니다. 새 평가의 기본값인 [`v2`](https://github.com/hwangjongtaek/orc-llm-evaluator/blob/main/questions/v2.json)는 같은 40문제를 쓰되 `in-02`의 키워드 규칙을 별도로 고정합니다. 서로 다른 대안 두 가지를 맞히면 만점입니다. `v2` 해시에는 원본 `v1`과 새 규칙이 모두 반영됩니다.
 
 ## 측정 결과
 
@@ -150,7 +150,7 @@ excerpt: "문서 안 질문 24개와 문서 밖 질문 16개로 시험지를 만
 
 ## 다음 단계로 넘기는 것
 
-- 질문 세트 `v1`과 해시. 결과 파일마다 이 둘을 함께 적습니다.
+- 기존 실험에는 질문 세트 `v1`, 새 실험에는 `v2`를 사용합니다. 결과 파일에 버전과 해시를 함께 적습니다.
 - 질문마다 붙은 키워드 묶음과 기대 답
 - 남은 질문: 문항 수가 적어서 유형별 점수는 참고만 할 수 있습니다. 문항이 좋은지는 채점 결과를 봐야 드러납니다.
 

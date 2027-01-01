@@ -99,25 +99,11 @@ def train_step(run: Run, tokens: Tensor) -> float:
 
 ### 체크포인트
 
-체크포인트에는 가중치 말고도 여러 가지가 들어갑니다.
-
-```python
-def save(run: Run, path: Path) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    temporary = path.with_suffix(".tmp")
-    torch.save({
-        "model_config": asdict(run.model.config), "train_config": asdict(run.config), "merges": run.tokenizer.merges,
-        "model": run.model.state_dict(), "optimizer": run.optimizer.state_dict(),
-        "batches": run.batches.get_state(), "random": torch.get_rng_state(),
-        "step": run.step, "history": run.history, "samples": run.samples, "segments": run.segments,
-    }, temporary)
-    os.replace(temporary, path)
-```
-
 - **생성에 필요한 것**: 가중치, 모델 설정, BPE 병합 규칙
-- **이어서 학습하는 데 필요한 것**: 옵티마이저 상태, 배치를 뽑는 난수, 드롭아웃 난수, 스텝 번호, 손실 기록
+- **학습을 잇는 데 필요한 것**: 옵티마이저 상태, 배치를 뽑는 난수, 드롭아웃 난수, 스텝 번호, 손실 기록
+- **데이터가 같은지 확인하는 데 필요한 것**: 코퍼스, 학습·검증 토큰 파일, 병합 파일의 내용 해시
 
-임시 파일에 쓴 다음 이름을 바꿉니다. 저장 중에 프로세스가 죽어도 이전 체크포인트가 남습니다. 테스트에서는 도중에 멈췄다가 이어 간 학습과 한 번에 끝낸 학습의 가중치가 비트까지 같은지 확인합니다. 드롭아웃을 켠 상태로 검사합니다.
+[`save`](https://github.com/hwangjongtaek/orc-mini-gpt/blob/main/py/minigpt/train.py)는 임시 파일에 쓴 뒤 기존 파일을 교체합니다. 새 저장이 끝나기 전에 프로세스가 멈추면 이전 체크포인트가 남습니다. 회귀 테스트는 드롭아웃을 켠 소형 모델을 10스텝에서 멈췄다가 20스텝까지 잇습니다. 재개한 실행의 손실 기록과 최종 가중치는 연속 20스텝 실행과 정확히 같아야 합니다.
 
 ### 생성
 
@@ -148,7 +134,9 @@ uv run python -m minigpt.train main --steps 9000 --output stage6/main.json
 uv run python -m minigpt.stage6
 ```
 
-시간 한도(기본 1,300초)를 넘으면 저장하고 멈춥니다. 같은 명령을 다시 실행하면 이어서 학습합니다.
+시간 한도는 기본 1,300초입니다. 매 스텝이 아니라 평가 시점마다 확인하므로 그 사이에 한도를 넘길 수 있습니다. 새 학습도 먼저 [4단계](/2026/12/29/mini-gpt-stage-4-tokenizer.html)가 기록한 `data/manifest.json`과 코퍼스·토큰 파일·병합표가 일치하는지 확인합니다. 코퍼스를 바꿨다면 다시 토큰화하고 새 실행 이름을 씁니다.
+
+재개할 때는 검증된 데이터의 해시가 체크포인트의 해시와도 일치해야 합니다. 데이터 해시가 없는 예전 체크포인트는 재개나 외부 데이터 평가에 쓸 수 없습니다. 가중치와 토크나이저만 읽는 생성은 가능합니다.
 
 ## 측정 결과
 
